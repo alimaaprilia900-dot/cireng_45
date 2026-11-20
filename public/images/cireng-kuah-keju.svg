@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="soupGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="50%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="cheeseCream" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF9C3" />
+      <stop offset="100%" stop-color="#FDE047" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="#FFFBEB" rx="16"/>
+  <!-- Mangkuk Hitam Mewah -->
+  <ellipse cx="200" cy="225" rx="130" ry="40" fill="#CBD5E1"/>
+  <path d="M 70 140 Q 60 220 200 235 Q 340 220 330 140 Z" fill="#1E293B"/>
+  <!-- Kuah Keju Kental Gurih Pedas -->
+  <ellipse cx="200" cy="140" rx="120" ry="45" fill="url(#soupGrad)"/>
+  <!-- Melted Cheese Swirl -->
+  <path d="M 120 135 Q 160 115 200 135 Q 240 155 280 130 Q 250 160 200 150 Q 150 160 120 135 Z" fill="url(#cheeseCream)" opacity="0.9"/>
+  <!-- Potongan Cireng Kenyal dalam Kuah -->
+  <ellipse cx="140" cy="135" rx="28" ry="18" fill="#FEF08A" stroke="#B45309" stroke-width="2.5"/>
+  <ellipse cx="200" cy="125" rx="30" ry="20" fill="#FEF08A" stroke="#B45309" stroke-width="2.5"/>
+  <ellipse cx="255" cy="140" rx="26" ry="17" fill="#FEF08A" stroke="#B45309" stroke-width="2.5"/>
+  <ellipse cx="180" cy="150" rx="27" ry="17" fill="#FEF08A" stroke="#B45309" stroke-width="2.5"/>
+  <!-- Taburan Daun Bawang & Cabe Bubuk -->
+  <circle cx="150" cy="125" r="3" fill="#15803D"/>
+  <circle cx="190" cy="135" r="2.5" fill="#DC2626"/>
+  <circle cx="220" cy="125" r="3" fill="#15803D"/>
+  <circle cx="240" cy="145" r="2.5" fill="#DC2626"/>
+  <circle cx="170" cy="145" r="3" fill="#DC2626"/>
+  <!-- Badge Kuah Keju -->
+  <rect x="235" y="20" width="145" height="32" rx="16" fill="#D97706"/>
+  <text x="307" y="42" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">🧀 KUAH KEJU GURIH</text>
+  <text x="200" y="275" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#78350F" text-anchor="middle">Cireng Kuah Keju Spesial</text>
+</svg>

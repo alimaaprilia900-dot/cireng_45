@@ -67,3 +67,4 @@ const initSchema = async () => {
 };
 
 module.exports = { initSchema };
+

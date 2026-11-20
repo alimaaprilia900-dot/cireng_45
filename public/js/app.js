@@ -342,3 +342,4 @@ async function submitOrder() {
     submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i> Kirim Pesanan';
   }
 }
+

@@ -36,6 +36,9 @@
         </div>
       </div>
       <div class="flex items-center space-x-2">
+        <a href="https://wa.me/6288971947908" target="_blank" title="Chat WA Gerai" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs px-2.5 py-1.5 rounded-xl transition flex items-center">
+          <i class="fa-brands fa-whatsapp mr-1"></i> WA
+        </a>
         <button id="audioToggleBtn" onclick="toggleAudio()" class="bg-white/20 hover:bg-white/30 text-white text-xs px-2.5 py-1.5 rounded-xl transition flex items-center">
           <i id="audioIcon" class="fa-solid fa-volume-high mr-1"></i> Suara
         </button>
@@ -71,9 +74,16 @@
       </div>
       <h3 class="font-extrabold text-base text-slate-800 mb-1">Pesanan Tidak Ditemukan</h3>
       <p class="text-xs text-slate-500 mb-4">Pastikan kode pesanan Anda sesuai format (contoh: CRG-20261120-001).</p>
-      <a href="/" class="inline-block bg-orange-600 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow transition">
-        Kembali ke Menu
-      </a>
+      <div class="space-y-2">
+        <a href="/" class="inline-block bg-orange-600 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow transition">
+          Kembali ke Menu
+        </a>
+        <div>
+          <a href="https://wa.me/6288971947908" target="_blank" class="inline-flex items-center text-xs text-emerald-700 font-bold bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">
+            <i class="fa-brands fa-whatsapp mr-1 text-sm"></i> Tanya via WA: 0889-7194-7908
+          </a>
+        </div>
+      </div>
     </div>
 
     <!-- Content Pesanan Ditemukan -->
@@ -93,6 +103,11 @@
           <span>Self Pick-Up di Gerai Cireng 45 Watubelah</span>
         </div>
         <p class="text-[11px] text-slate-400 mt-2">Tunjukkan kode ini kepada Teh Awul / Teh Egi saat mengambil pesanan.</p>
+        <div class="mt-3 pt-3 border-t border-slate-100">
+          <a href="https://wa.me/6288971947908" target="_blank" class="inline-flex items-center text-xs font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg">
+            <i class="fa-brands fa-whatsapp mr-1.5 text-sm"></i> Butuh bantuan cepat? Hubungi WA 0889-7194-7908
+          </a>
+        </div>
       </div>
 
       <!-- Visual Timeline Progres Antrean -->
@@ -198,11 +213,14 @@
       </div>
 
       <!-- Tombol Aksi Tambahan -->
-      <div class="flex space-x-3 pt-2">
+      <div class="flex flex-col sm:flex-row gap-2 pt-2">
         <a href="/" class="flex-1 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs py-3 rounded-2xl text-center shadow-sm transition">
           <i class="fa-solid fa-plus mr-1"></i> Pesan Menu Lain
         </a>
-        <button onclick="requestBrowserNotification()" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs px-4 py-3 rounded-2xl shadow-sm transition flex items-center">
+        <a href="https://wa.me/6288971947908" target="_blank" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3 rounded-2xl text-center shadow-sm transition flex items-center justify-center">
+          <i class="fa-brands fa-whatsapp mr-1.5 text-base"></i> Chat Gerai 0889-7194-7908
+        </a>
+        <button onclick="requestBrowserNotification()" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs px-4 py-3 rounded-2xl shadow-sm transition flex items-center justify-center">
           <i class="fa-solid fa-bell mr-1.5"></i> Nyalakan Notifikasi
         </button>
       </div>

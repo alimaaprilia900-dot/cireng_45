@@ -9,15 +9,15 @@
   <text x="180" y="54" font-family="'Segoe UI', Arial, sans-serif" font-size="9" font-weight="600" fill="#FEE2E2" text-anchor="middle">QR KODE STANDAR PEMBAYARAN NASIONAL</text>
 
   <!-- Merchant Info -->
-  <text x="180" y="90" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="800" fill="#1E293B" text-anchor="middle">CIRENG 45 WATUBELAH</text>
-  <text x="180" y="108" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">NMID : ID1026045981240 A01</text>
-  <text x="180" y="124" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" fill="#EA580C" text-anchor="middle">Gerai Cirebon - Teh Awul &amp; Teh Egi</text>
+  <text x="180" y="88" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="800" fill="#1E293B" text-anchor="middle">CIRENG 45 WATUBELAH</text>
+  <text x="180" y="105" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">NMID : ID1026045981240 A01</text>
+  <text x="180" y="121" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="middle">WhatsApp Gerai: 0889-7194-7908</text>
 
   <!-- Garis Pemisah -->
-  <line x1="20" y1="135" x2="340" y2="135" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="20" y1="133" x2="340" y2="133" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 4"/>
 
   <!-- QR Code Vector Pattern -->
-  <g transform="translate(60, 145)">
+  <g transform="translate(60, 143)">
     <!-- White background for QR code -->
     <rect width="240" height="240" fill="#FFFFFF"/>
     <!-- Position Detection Patterns (Top-Left) -->
@@ -83,6 +83,6 @@
 
   <!-- Supported Payments Footer -->
   <rect x="16" y="405" width="328" height="60" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
-  <text x="180" y="425" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">MENDUKUNG SEMUA PEMBAYARAN DIGITAL</text>
-  <text x="180" y="445" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="800" fill="#0F172A" text-anchor="middle">BCA • Mandiri • BRI • BNI • GoPay • OVO • DANA • ShopeePay</text>
+  <text x="180" y="423" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">MENDUKUNG SEMUA PEMBAYARAN DIGITAL</text>
+  <text x="180" y="443" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="800" fill="#0F172A" text-anchor="middle">BCA • Mandiri • BRI • BNI • GoPay • OVO • DANA • ShopeePay</text>
 </svg>

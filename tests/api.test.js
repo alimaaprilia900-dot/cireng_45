@@ -107,13 +107,33 @@ const runAllTests = async () => {
 
   try {
     // 1. Pengujian Menu Publik (FR-01)
-    console.log('[TEST GROUP 1] Katalog Menu & Ketersediaan Stok');
+    console.log('[TEST GROUP 1] Katalog Menu & Harga Resmi Cireng 45');
     const menuRes = await request('GET', '/api/menus');
     assert(menuRes.status === 200, 'Endpoint GET /api/menus mengembalikan status 200');
     assert(Array.isArray(menuRes.body.data), 'Data menu berupa array');
-    assert(menuRes.body.data.length >= 9, 'Minimal ada 9 menu awal Cireng 45');
-    const firstMenu = menuRes.body.data[0];
-    assert(firstMenu.name.includes('Cireng'), 'Menu pertama adalah varian cireng');
+    assert(menuRes.body.data.length >= 13, `Minimal ada 13 varian menu (Terdapat: ${menuRes.body.data.length})`);
+
+    // Validasi harga spesifik sesuai instruksi user
+    const esTeh = menuRes.body.data.find(m => m.name.includes('Es Teh Sejahtera'));
+    assert(esTeh && esTeh.price === 2500, 'Es Teh Sejahtera harganya tepat Rp 2.500');
+
+    const keju = menuRes.body.data.find(m => m.name.includes('Keju Lumer'));
+    assert(keju && keju.price === 3000, 'Cireng Isi Keju Lumer Mozarella harganya tepat Rp 3.000');
+
+    const jando = menuRes.body.data.find(m => m.name.includes('Jando Sapi'));
+    assert(jando && jando.price === 3000, 'Cireng Isi Jando Sapi Pedas harganya tepat Rp 3.000');
+
+    const ayamPedas = menuRes.body.data.find(m => m.name.includes('Ayam Suwir Pedas'));
+    assert(ayamPedas && ayamPedas.price === 2000, 'Cireng Isi Ayam Suwir Pedas start Rp 2.000');
+
+    const kuahKeju = menuRes.body.data.find(m => m.name.includes('Kuah Keju'));
+    assert(kuahKeju && kuahKeju.category === 'Cireng Kuah', 'Tersedia varian Cireng Kuah Keju');
+
+    // Pastikan tidak ada Cireng Rujak dan Cireng Crispy
+    const rujak = menuRes.body.data.find(m => m.name.toLowerCase().includes('rujak'));
+    const crispy = menuRes.body.data.find(m => m.name.toLowerCase().includes('crispy'));
+    assert(!rujak, 'Menu Cireng Rujak tidak ada di katalog');
+    assert(!crispy, 'Menu Cireng Crispy tidak ada di katalog');
 
     // 2. Pengujian Login Admin (NFR-02)
     console.log('\n[TEST GROUP 2] Autentikasi Admin Kasir');
@@ -129,37 +149,40 @@ const runAllTests = async () => {
 
     // 3. Pengujian Toggle Ketersediaan Stok (FR-07)
     console.log('\n[TEST GROUP 3] Toggle Stok Menu Harian');
-    const toggleRes = await request('PATCH', `/api/menus/${firstMenu.id}/toggle-stock`);
+    const toggleRes = await request('PATCH', `/api/menus/${ayamPedas.id}/toggle-stock`);
     assert(toggleRes.status === 200, 'Toggle stok berhasil (200)');
     assert(toggleRes.body.is_available === 0, 'Menu berhasil diubah menjadi Habis (0)');
 
     // 4. Pengujian FR-01: Menu Habis Ditolak Saat Dipesan
     console.log('\n[TEST GROUP 4] Validasi Keranjang & Menu Habis');
     const rejectedOrder = await request('POST', '/api/orders', {
-      customer_name: 'Budi Test',
+      customer_name: 'Budi Mahasiswa',
       customer_phone: '08123456789',
-      cart_data: JSON.stringify([{ menu_id: firstMenu.id, quantity: 2 }])
+      cart_data: JSON.stringify([{ menu_id: ayamPedas.id, quantity: 2 }])
     });
     assert(rejectedOrder.status === 400, 'Pesanan ditolak jika item menu sedang habis (400)');
     assert(rejectedOrder.body.message.includes('habis'), 'Pesan error menginformasikan menu habis');
 
     // Kembalikan menu menjadi tersedia (1)
-    await request('PATCH', `/api/menus/${firstMenu.id}/toggle-stock`);
+    await request('PATCH', `/api/menus/${ayamPedas.id}/toggle-stock`);
 
     // 5. Pengujian Pembuatan Pesanan Sukses (FR-02, FR-03, FR-04)
     console.log('\n[TEST GROUP 5] Pembuatan Pesanan & Format Kode CRG-YYYYMMDD-XXX');
     const createRes = await request('POST', '/api/orders', {
       customer_name: 'Sabrina Mahasiswi UMC',
-      customer_phone: '08987654321',
-      notes: 'Bumbu rujak dipisah ya teh',
+      customer_phone: '088971947908',
+      notes: 'Goreng agak garing ya teh',
       cart_data: JSON.stringify([
-        { menu_id: firstMenu.id, quantity: 2, notes: 'Pedas sedang' }
+        { menu_id: ayamPedas.id, quantity: 2, notes: 'Pedas sedang' },
+        { menu_id: keju.id, quantity: 1, notes: 'Ekstra keju' },
+        { menu_id: esTeh.id, quantity: 2, notes: 'Es dipisah' }
       ])
     });
     assert(createRes.status === 201, 'Pesanan berhasil dibuat (201)');
     const orderCode = createRes.body.order_code;
     assert(/^CRG-\d{8}-\d{3}$/.test(orderCode), `Format kode pesanan sesuai standar: ${orderCode}`);
-    assert(createRes.body.total_amount === firstMenu.price * 2, 'Perhitungan total nominal akurat dari DB');
+    // Total: (2 * 2000) + (1 * 3000) + (2 * 2500) = 4000 + 3000 + 5000 = 12000
+    assert(createRes.body.total_amount === 12000, `Perhitungan total nominal akurat dari DB: Rp ${createRes.body.total_amount} == Rp 12000`);
 
     // 6. Pengujian Pelacakan Pesanan Real-time (FR-04, FR-05)
     console.log('\n[TEST GROUP 6] Pelacakan Status Pesanan Customer');
@@ -198,18 +221,18 @@ const runAllTests = async () => {
     console.log('\n[TEST GROUP 9] Pembatalan Pesanan oleh Penjual dengan Alasan');
     const orderToCancel = await request('POST', '/api/orders', {
       customer_name: 'Pelanggan Batal',
-      customer_phone: '081122334455',
-      cart_data: JSON.stringify([{ menu_id: firstMenu.id, quantity: 1 }])
+      customer_phone: '088971947908',
+      cart_data: JSON.stringify([{ menu_id: jando.id, quantity: 1 }])
     });
     const cancelOrderId = (await request('GET', `/api/orders/track/${orderToCancel.body.order_code}`)).body.data.id;
 
     const cancelRes = await request('PATCH', `/api/admin/orders/${cancelOrderId}/cancel`, {
-      cancel_reason: 'Minyak goreng sedang diganti baru.'
+      cancel_reason: 'Stok jando habis terpesan di jam sibuk.'
     });
     assert(cancelRes.status === 200, 'Pesanan berhasil dibatalkan (200)');
     const trackedCancelled = await request('GET', `/api/orders/track/${orderToCancel.body.order_code}`);
     assert(trackedCancelled.body.data.order_status === 'cancelled', 'Status pelacakan berubah jadi cancelled');
-    assert(trackedCancelled.body.data.cancel_reason === 'Minyak goreng sedang diganti baru.', 'Alasan pembatalan tersimpan dan tampil ke pembeli');
+    assert(trackedCancelled.body.data.cancel_reason === 'Stok jando habis terpesan di jam sibuk.', 'Alasan pembatalan tersimpan dan tampil ke pembeli');
 
     // 10. Pengujian Rekapitulasi Penjualan Harian (FR-10)
     console.log('\n[TEST GROUP 10] Rekapitulasi Penjualan Harian (Omset & Best Seller)');

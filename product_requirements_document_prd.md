@@ -4,6 +4,7 @@
 **Tanggal:** 20 November 2026  
 **Disusun oleh:** Tim Capstone TIF-731 (Alima Aprilia, Dzati Baijah, Mufida Rahma, Sabrina Artanti)  
 **Mitra UMKM:** Cireng 45 (Jl. Fatahillah, Watubelah, Kec. Sumber, Kab. Cirebon)  
+**Kontak WhatsApp Gerai:** 0889-7194-7908 (Teh Awul & Teh Egi)  
 
 ---
 

@@ -275,3 +275,4 @@ function toggleAudio() {
 }
 
 document.addEventListener('DOMContentLoaded', initTracker);
+

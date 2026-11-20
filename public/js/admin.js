@@ -610,3 +610,4 @@ async function handleLogout() {
 }
 
 document.addEventListener('DOMContentLoaded', initAdmin);
+
