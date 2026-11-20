@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cirengGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="50%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="pedasGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#B91C1C" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="#FFFBEB" rx="16"/>
+  <!-- Piring / Daun Pisang -->
+  <ellipse cx="200" cy="210" rx="160" ry="60" fill="#15803D" opacity="0.85"/>
+  <ellipse cx="200" cy="205" rx="145" ry="50" fill="#16A34A" opacity="0.9"/>
+  <!-- Cireng Crispy 1 -->
+  <path d="M 120 180 Q 90 120 160 110 Q 230 100 250 150 Q 260 200 190 210 Q 130 220 120 180 Z" fill="url(#cirengGrad)" stroke="#B45309" stroke-width="4"/>
+  <!-- Suwiran Ayam Pedas Mercon Melimpah -->
+  <path d="M 160 130 Q 180 120 200 135 Q 210 150 190 165 Q 165 170 155 150 Z" fill="url(#pedasGrad)"/>
+  <circle cx="175" cy="140" r="4" fill="#FEE2E2"/>
+  <circle cx="190" cy="150" r="3" fill="#7F1D1D"/>
+  <circle cx="165" cy="155" r="3.5" fill="#DC2626"/>
+  <!-- Bumbu Cabe Rawit & Daun Bawang -->
+  <ellipse cx="150" cy="175" rx="6" ry="3" fill="#15803D" transform="rotate(25 150 175)"/>
+  <ellipse cx="215" cy="165" rx="7" ry="3.5" fill="#15803D" transform="rotate(-30 215 165)"/>
+  <ellipse cx="185" cy="125" rx="5" ry="2.5" fill="#EF4444" transform="rotate(15 185 125)"/>
+  <!-- Badge Pedas Mercon -->
+  <rect x="250" y="20" width="130" height="32" rx="16" fill="#DC2626"/>
+  <text x="315" y="42" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">🔥 EXTRA PEDAS</text>
+  <!-- Label Text -->
+  <text x="200" y="275" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#78350F" text-anchor="middle">Cireng Isi Ayam Pedas Mercon</text>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "name": "cireng_45",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/api.test.js"
+  },
+  "keywords": ["cireng45", "umkm", "ordering-system", "realtime-queue"],
+  "author": "Tim Capstone TIF-731",
+  "license": "ISC",
+  "description": "Sistem Pemesanan Digital & Antrean Berbasis Web UMKM Cireng 45 Watubelah Cirebon",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0",
+    "sqlite3": "^5.1.7"
+  }
+}

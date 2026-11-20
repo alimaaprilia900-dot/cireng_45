@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="crust" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="60%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="#FFFBEB" rx="16"/>
+  <ellipse cx="200" cy="215" rx="150" ry="55" fill="#15803D" opacity="0.8"/>
+  <path d="M 120 175 Q 90 115 160 105 Q 235 95 255 150 Q 265 200 195 210 Q 130 220 120 175 Z" fill="url(#crust)" stroke="#B45309" stroke-width="4"/>
+  <!-- Bakso Cincang & Bumbu Pedas -->
+  <circle cx="160" cy="145" r="14" fill="#78350F"/>
+  <circle cx="185" cy="155" r="15" fill="#5A280B"/>
+  <circle cx="210" cy="140" r="13" fill="#78350F"/>
+  <circle cx="190" cy="130" r="12" fill="#5A280B"/>
+  <!-- Cabe Merah Pedas -->
+  <circle cx="170" cy="135" r="4" fill="#DC2626"/>
+  <circle cx="200" cy="155" r="3.5" fill="#DC2626"/>
+  <circle cx="150" cy="155" r="3" fill="#EF4444"/>
+  <!-- Label -->
+  <rect x="250" y="20" width="130" height="32" rx="16" fill="#B91C1C"/>
+  <text x="315" y="42" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">🥩 BAKSO SAPI</text>
+  <text x="200" y="275" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#78350F" text-anchor="middle">Cireng Isi Bakso Pedas Rempah</text>
+</svg>

@@ -1,0 +1,10 @@
+node_modules/
+data/*.sqlite
+data/*.sqlite-journal
+public/uploads/proofs/*
+!public/uploads/proofs/.gitkeep
+public/uploads/menus/*
+!public/uploads/menus/.gitkeep
+.env
+.DS_Store
+Thumbs.db

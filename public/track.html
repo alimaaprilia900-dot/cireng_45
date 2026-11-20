@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pelacakan Pesanan - Cireng 45 Watubelah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 0.4; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .pulse-alert {
+      animation: pulse-ring 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-amber-50 text-slate-800 min-h-screen pb-16">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <a href="/" class="w-9 h-9 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center transition">
+          <i class="fa-solid fa-arrow-left text-sm"></i>
+        </a>
+        <div>
+          <h1 class="font-extrabold text-base tracking-tight leading-tight">Status Pesanan Cireng 45</h1>
+          <p class="text-[11px] text-amber-100">Live Status Tracker • Update Otomatis</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2">
+        <button id="audioToggleBtn" onclick="toggleAudio()" class="bg-white/20 hover:bg-white/30 text-white text-xs px-2.5 py-1.5 rounded-xl transition flex items-center">
+          <i id="audioIcon" class="fa-solid fa-volume-high mr-1"></i> Suara
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Input Cari Kode Pesanan -->
+  <section class="max-w-xl mx-auto px-4 pt-4">
+    <div class="bg-white p-3 rounded-2xl shadow-sm border border-amber-100 flex items-center space-x-2">
+      <div class="relative flex-1">
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
+        <input type="text" id="orderCodeInput" placeholder="Masukkan Kode Pesanan (cth: CRG-20261120-001)" class="w-full pl-8 pr-3 py-2 text-xs uppercase font-bold tracking-wider bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500">
+      </div>
+      <button onclick="searchOrderByInput()" class="bg-orange-600 hover:bg-orange-700 active:scale-95 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm">
+        Lacak
+      </button>
+    </div>
+  </section>
+
+  <!-- Kontainer Status & Rincian Pesanan -->
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+    <!-- State Loading -->
+    <div id="trackingLoading" class="py-16 text-center text-slate-500">
+      <i class="fa-solid fa-circle-notch fa-spin text-3xl text-orange-500 mb-3"></i>
+      <p class="text-xs font-semibold">Mengambil status antrean terkini...</p>
+    </div>
+
+    <!-- State Kosong / Tidak Ditemukan -->
+    <div id="trackingNotFound" class="hidden py-16 text-center bg-white rounded-3xl border border-amber-100 p-6 shadow-sm">
+      <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
+        <i class="fa-solid fa-receipt"></i>
+      </div>
+      <h3 class="font-extrabold text-base text-slate-800 mb-1">Pesanan Tidak Ditemukan</h3>
+      <p class="text-xs text-slate-500 mb-4">Pastikan kode pesanan Anda sesuai format (contoh: CRG-20261120-001).</p>
+      <a href="/" class="inline-block bg-orange-600 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow transition">
+        Kembali ke Menu
+      </a>
+    </div>
+
+    <!-- Content Pesanan Ditemukan -->
+    <div id="trackingContent" class="hidden space-y-4">
+
+      <!-- Banner Status Dinamis -->
+      <div id="statusBanner" class="p-4 rounded-2xl shadow-sm text-center transition">
+        <!-- Banner diisi oleh JavaScript -->
+      </div>
+
+      <!-- Kartu Kode Pesanan & Pengambilan -->
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-amber-100 text-center relative overflow-hidden">
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Kode Antrean Anda</p>
+        <h2 id="dispOrderCode" class="text-3xl font-black text-slate-900 tracking-wider font-mono mb-2">CRG-000</h2>
+        <div class="inline-flex items-center space-x-2 bg-amber-50 text-amber-800 px-3 py-1 rounded-full text-xs font-bold border border-amber-200">
+          <i class="fa-solid fa-shop"></i>
+          <span>Self Pick-Up di Gerai Cireng 45 Watubelah</span>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-2">Tunjukkan kode ini kepada Teh Awul / Teh Egi saat mengambil pesanan.</p>
+      </div>
+
+      <!-- Visual Timeline Progres Antrean -->
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-amber-100">
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center justify-between">
+          <span>Progres Pesanan</span>
+          <span id="liveBadge" class="text-[10px] text-emerald-600 font-extrabold flex items-center">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5 animate-ping"></span> Live Update
+          </span>
+        </h3>
+
+        <!-- Stepper Steps -->
+        <div class="space-y-4 relative" id="stepperContainer">
+          <!-- Step 1: Menunggu Konfirmasi -->
+          <div class="step-item flex items-start space-x-3" id="step-pending">
+            <div class="step-icon w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-slate-100 text-slate-400">
+              1
+            </div>
+            <div>
+              <p class="step-title text-xs font-bold text-slate-700">Menunggu Konfirmasi Bayar</p>
+              <p class="step-desc text-[11px] text-slate-400">Pesanan telah masuk, menunggu verifikasi bukti QRIS oleh kasir.</p>
+            </div>
+          </div>
+
+          <!-- Step 2: Diterima -->
+          <div class="step-item flex items-start space-x-3" id="step-accepted">
+            <div class="step-icon w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-slate-100 text-slate-400">
+              2
+            </div>
+            <div>
+              <p class="step-title text-xs font-bold text-slate-700">Pesanan Diterima</p>
+              <p class="step-desc text-[11px] text-slate-400">Pembayaran terverifikasi dan pesanan masuk antrean penggorengan.</p>
+            </div>
+          </div>
+
+          <!-- Step 3: Sedang Digoreng -->
+          <div class="step-item flex items-start space-x-3" id="step-cooking">
+            <div class="step-icon w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-slate-100 text-slate-400">
+              3
+            </div>
+            <div>
+              <p class="step-title text-xs font-bold text-slate-700">Sedang Digoreng 🔥</p>
+              <p class="step-desc text-[11px] text-slate-400">Cireng sedang digoreng fresh dadakan (estimasi ±10 menit). Silakan bersiap ke gerai.</p>
+            </div>
+          </div>
+
+          <!-- Step 4: Siap Diambil -->
+          <div class="step-item flex items-start space-x-3" id="step-ready">
+            <div class="step-icon w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-slate-100 text-slate-400">
+              4
+            </div>
+            <div>
+              <p class="step-title text-xs font-bold text-slate-700">Siap Diambil 🎉</p>
+              <p class="step-desc text-[11px] text-slate-400">Cireng matang hangat siap diambil di gerai!</p>
+            </div>
+          </div>
+
+          <!-- Step 5: Selesai -->
+          <div class="step-item flex items-start space-x-3" id="step-completed">
+            <div class="step-icon w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-slate-100 text-slate-400">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+              <p class="step-title text-xs font-bold text-slate-700">Selesai</p>
+              <p class="step-desc text-[11px] text-slate-400">Pesanan telah diserahkan. Selamat menikmati Cireng 45!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rincian Pesanan & Pembayaran -->
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-amber-100 space-y-3">
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Detail Pembelian</h3>
+        <div class="flex justify-between text-xs py-1 border-b border-slate-100">
+          <span class="text-slate-500">Nama Pemesan</span>
+          <span id="dispCustName" class="font-bold text-slate-800">-</span>
+        </div>
+        <div class="flex justify-between text-xs py-1 border-b border-slate-100">
+          <span class="text-slate-500">Nomor WhatsApp</span>
+          <span id="dispCustPhone" class="font-bold text-slate-800">-</span>
+        </div>
+        <div class="flex justify-between text-xs py-1 border-b border-slate-100">
+          <span class="text-slate-500">Status Pembayaran</span>
+          <span id="dispPaymentStatus" class="font-extrabold text-xs px-2 py-0.5 rounded-full">-</span>
+        </div>
+        <div id="dispNotesRow" class="text-xs py-1 border-b border-slate-100 hidden">
+          <span class="text-slate-500 block mb-0.5">Catatan Khusus:</span>
+          <p id="dispCustNotes" class="italic text-slate-700 bg-amber-50 p-2 rounded-lg"></p>
+        </div>
+
+        <!-- Daftar Menu -->
+        <div class="pt-2">
+          <p class="text-xs font-bold text-slate-600 mb-2">Item Menu:</p>
+          <div id="dispOrderItems" class="space-y-1.5">
+            <!-- Diisi JavaScript -->
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex justify-between items-center">
+          <span class="text-xs font-bold text-slate-600">Total Pembayaran</span>
+          <span id="dispTotalAmount" class="text-lg font-black text-orange-600">Rp 0</span>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Tambahan -->
+      <div class="flex space-x-3 pt-2">
+        <a href="/" class="flex-1 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs py-3 rounded-2xl text-center shadow-sm transition">
+          <i class="fa-solid fa-plus mr-1"></i> Pesan Menu Lain
+        </a>
+        <button onclick="requestBrowserNotification()" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs px-4 py-3 rounded-2xl shadow-sm transition flex items-center">
+          <i class="fa-solid fa-bell mr-1.5"></i> Nyalakan Notifikasi
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="/js/audio.js"></script>
+  <script src="/js/track.js"></script>
+</body>
+</html>
