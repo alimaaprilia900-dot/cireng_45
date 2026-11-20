@@ -39,7 +39,7 @@ router.get('/orders', async (req, res) => {
   }
 });
 
-// GET /api/admin/orders/check-new - Endpoint ringan untuk mendeteksi pesanan baru & memicu alarm audio
+// GET /api/admin/orders/check-new - Endpoint mendeteksi pesanan baru untuk alarm audio
 router.get('/orders/check-new', async (req, res) => {
   try {
     const latestPending = await dbGet(
@@ -80,14 +80,13 @@ router.patch('/orders/:id/status', async (req, res) => {
       return res.status(404).json({ success: false, message: 'Pesanan tidak ditemukan.' });
     }
 
-    // Jika penjual menerima pesanan, otomatis verifikasi bukti bayar
     let paymentStatusUpdate = order.payment_status;
     if (order_status === 'accepted' && order.payment_status === 'pending_verification') {
       paymentStatusUpdate = 'verified';
     }
 
     await dbRun(
-      'UPDATE orders SET order_status = ?, payment_status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
+      'UPDATE orders SET order_status = ?, payment_status = ? WHERE id = ?',
       [order_status, paymentStatusUpdate, orderId]
     );
 
@@ -96,7 +95,7 @@ router.patch('/orders/:id/status', async (req, res) => {
 
     return res.json({
       success: true,
-      message: `Status pesanan ${order.order_code} berhasil diperbarui menjadi "${order_status}".`,
+      message: `Status pesanan ${order.order_code} berhasil diubah ke ${order_status}.`,
       data: { ...updated, items }
     });
   } catch (error) {
@@ -124,8 +123,7 @@ router.patch('/orders/:id/cancel', async (req, res) => {
       `UPDATE orders SET 
         order_status = 'cancelled', 
         payment_status = 'rejected', 
-        cancel_reason = ?, 
-        updated_at = CURRENT_TIMESTAMP 
+        cancel_reason = ? 
        WHERE id = ?`,
       [cancel_reason.trim(), orderId]
     );
@@ -141,17 +139,16 @@ router.patch('/orders/:id/cancel', async (req, res) => {
   }
 });
 
-// GET /api/admin/recap - FR-10: Rekapitulasi penjualan harian
+// GET /api/admin/recap - FR-10: Rekapitulasi penjualan harian MySQL
 router.get('/recap', async (req, res) => {
   try {
-    // Tanggal hari ini (format YYYY-MM-DD lokal)
     const todayStr = new Date().toISOString().split('T')[0];
 
-    // Total pendapatan pesanan selesai hari ini
+    // Total pendapatan pesanan selesai hari ini di MySQL
     const revenueRow = await dbGet(
       `SELECT COALESCE(SUM(total_amount), 0) as total_revenue 
        FROM orders 
-       WHERE order_status = 'completed' AND date(created_at, 'localtime') = date('now', 'localtime')`
+       WHERE order_status = 'completed' AND DATE(created_at) = CURDATE()`
     );
 
     // Hitungan pesanan berdasarkan status hari ini
@@ -162,7 +159,7 @@ router.get('/recap', async (req, res) => {
         COUNT(CASE WHEN order_status = 'cancelled' THEN 1 END) as cancelled_count,
         COUNT(*) as total_orders
        FROM orders 
-       WHERE date(created_at, 'localtime') = date('now', 'localtime')`
+       WHERE DATE(created_at) = CURDATE()`
     );
 
     // Menu terlaris hari ini
@@ -170,7 +167,7 @@ router.get('/recap', async (req, res) => {
       `SELECT oi.menu_name, SUM(oi.quantity) as total_qty, SUM(oi.subtotal) as total_sales
        FROM order_items oi
        JOIN orders o ON oi.order_id = o.id
-       WHERE o.order_status = 'completed' AND date(o.created_at, 'localtime') = date('now', 'localtime')
+       WHERE o.order_status = 'completed' AND DATE(o.created_at) = CURDATE()
        GROUP BY oi.menu_name
        ORDER BY total_qty DESC
        LIMIT 5`
@@ -180,7 +177,7 @@ router.get('/recap', async (req, res) => {
     const completedOrdersToday = await dbAll(
       `SELECT id, order_code, customer_name, customer_phone, total_amount, created_at, updated_at
        FROM orders
-       WHERE order_status = 'completed' AND date(created_at, 'localtime') = date('now', 'localtime')
+       WHERE order_status = 'completed' AND DATE(created_at) = CURDATE()
        ORDER BY id DESC`
     );
 
@@ -204,4 +201,3 @@ router.get('/recap', async (req, res) => {
 });
 
 module.exports = router;
-

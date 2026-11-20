@@ -3,41 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Pelacakan Pesanan - Cireng 45 Watubelah</title>
+  <title>Pantau Antrean Cireng Kamu - Cireng 45 Watubelah</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
-    @keyframes pulse-ring {
-      0% { transform: scale(0.95); opacity: 0.8; }
-      50% { transform: scale(1.05); opacity: 0.4; }
-      100% { transform: scale(0.95); opacity: 0.8; }
+    .bg-mesh {
+      background-color: #FFFDF7;
+      background-image: 
+        radial-gradient(at 10% 20%, rgba(251, 146, 60, 0.25) 0px, transparent 50%),
+        radial-gradient(at 90% 10%, rgba(245, 158, 11, 0.3) 0px, transparent 50%),
+        radial-gradient(at 50% 80%, rgba(234, 88, 12, 0.15) 0px, transparent 50%);
+      background-attachment: fixed;
     }
-    .pulse-alert {
-      animation: pulse-ring 2s infinite ease-in-out;
+    .card-glass {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(254, 215, 170, 0.8);
+    }
+    @keyframes pulse-sizzle {
+      0% { transform: scale(0.98); opacity: 0.9; }
+      50% { transform: scale(1.02); opacity: 1; }
+      100% { transform: scale(0.98); opacity: 0.9; }
+    }
+    .animate-sizzle {
+      animation: pulse-sizzle 1.8s infinite ease-in-out;
     }
   </style>
 </head>
-<body class="bg-amber-50 text-slate-800 min-h-screen pb-16">
+<body class="bg-mesh text-slate-800 min-h-screen pb-20">
 
   <!-- Header -->
-  <header class="bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-md sticky top-0 z-30">
+  <header class="bg-gradient-to-r from-orange-700 via-amber-600 to-orange-600 text-white shadow-lg sticky top-0 z-30 border-b border-amber-300/30">
     <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center space-x-3">
         <a href="/" class="w-9 h-9 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center transition">
           <i class="fa-solid fa-arrow-left text-sm"></i>
         </a>
         <div>
-          <h1 class="font-extrabold text-base tracking-tight leading-tight">Status Pesanan Cireng 45</h1>
-          <p class="text-[11px] text-amber-100">Live Status Tracker • Update Otomatis</p>
+          <h1 class="font-black text-base tracking-tight leading-tight">Status Pesanan Kamu</h1>
+          <p class="text-[11px] text-amber-100 font-medium">Cireng 45 Watubelah • Live Tracker</p>
         </div>
       </div>
       <div class="flex items-center space-x-2">
-        <a href="https://wa.me/6288971947908" target="_blank" title="Chat WA Gerai" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs px-2.5 py-1.5 rounded-xl transition flex items-center">
-          <i class="fa-brands fa-whatsapp mr-1"></i> WA
+        <a href="https://wa.me/6288971947908" target="_blank" title="Chat Kasir" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-xl transition flex items-center shadow-xs">
+          <i class="fa-brands fa-whatsapp mr-1 text-sm"></i> WA
         </a>
         <button id="audioToggleBtn" onclick="toggleAudio()" class="bg-white/20 hover:bg-white/30 text-white text-xs px-2.5 py-1.5 rounded-xl transition flex items-center">
           <i id="audioIcon" class="fa-solid fa-volume-high mr-1"></i> Suara
@@ -48,181 +65,166 @@
 
   <!-- Input Cari Kode Pesanan -->
   <section class="max-w-xl mx-auto px-4 pt-4">
-    <div class="bg-white p-3 rounded-2xl shadow-sm border border-amber-100 flex items-center space-x-2">
+    <div class="card-glass p-3 rounded-2xl shadow-sm flex items-center space-x-2">
       <div class="relative flex-1">
         <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
-        <input type="text" id="orderCodeInput" placeholder="Masukkan Kode Pesanan (cth: CRG-20261120-001)" class="w-full pl-8 pr-3 py-2 text-xs uppercase font-bold tracking-wider bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500">
+        <input type="text" id="orderCodeInput" placeholder="Ketik Kode Pesanan (cth: CRG-20261120-001)" class="w-full pl-8 pr-3 py-2 text-xs uppercase font-black tracking-wider bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500">
       </div>
-      <button onclick="searchOrderByInput()" class="bg-orange-600 hover:bg-orange-700 active:scale-95 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm">
+      <button onclick="searchOrderByInput()" class="bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 active:scale-95 text-white text-xs font-black px-4 py-2 rounded-xl transition shadow">
         Lacak
       </button>
     </div>
   </section>
 
   <!-- Kontainer Status & Rincian Pesanan -->
-  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+  <main class="max-w-xl mx-auto px-4 pt-3 space-y-4">
     <!-- State Loading -->
     <div id="trackingLoading" class="py-16 text-center text-slate-500">
-      <i class="fa-solid fa-circle-notch fa-spin text-3xl text-orange-500 mb-3"></i>
-      <p class="text-xs font-semibold">Mengambil status antrean terkini...</p>
+      <i class="fa-solid fa-spinner fa-spin text-3xl text-orange-500 mb-2"></i>
+      <p class="text-xs font-bold">Mengecek wajan penggorengan Cireng 45...</p>
     </div>
 
     <!-- State Kosong / Tidak Ditemukan -->
-    <div id="trackingNotFound" class="hidden py-16 text-center bg-white rounded-3xl border border-amber-100 p-6 shadow-sm">
-      <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
+    <div id="trackingNotFound" class="hidden py-14 text-center card-glass rounded-3xl p-6 shadow-sm">
+      <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
         <i class="fa-solid fa-receipt"></i>
       </div>
-      <h3 class="font-extrabold text-base text-slate-800 mb-1">Pesanan Tidak Ditemukan</h3>
-      <p class="text-xs text-slate-500 mb-4">Pastikan kode pesanan Anda sesuai format (contoh: CRG-20261120-001).</p>
-      <div class="space-y-2">
-        <a href="/" class="inline-block bg-orange-600 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow transition">
-          Kembali ke Menu
+      <h3 class="font-black text-base text-slate-900 mb-1">Pesanan Belum Ditemukan</h3>
+      <p class="text-xs text-slate-500 mb-4 font-medium">Pastikan kode pesanan kamu sudah sesuai atau langsung pesan varian cireng favoritmu sekarang!</p>
+      <div class="flex flex-col sm:flex-row justify-center gap-2">
+        <a href="/" class="bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-black px-5 py-2.5 rounded-xl shadow transition">
+          Lihat Menu &amp; Pesan Baru
         </a>
-        <div>
-          <a href="https://wa.me/6288971947908" target="_blank" class="inline-flex items-center text-xs text-emerald-700 font-bold bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">
-            <i class="fa-brands fa-whatsapp mr-1 text-sm"></i> Tanya via WA: 0889-7194-7908
-          </a>
-        </div>
+        <a href="https://wa.me/6288971947908" target="_blank" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition flex items-center justify-center">
+          <i class="fa-brands fa-whatsapp mr-1.5 text-sm"></i> Chat Teh Awul &amp; Teh Egi
+        </a>
       </div>
     </div>
 
     <!-- Content Pesanan Ditemukan -->
     <div id="trackingContent" class="hidden space-y-4">
 
-      <!-- Banner Status Dinamis -->
-      <div id="statusBanner" class="p-4 rounded-2xl shadow-sm text-center transition">
-        <!-- Banner diisi oleh JavaScript -->
+      <!-- Dynamic Status Banner -->
+      <div id="statusBanner" class="p-4 rounded-3xl shadow-md text-center transition">
+        <!-- Banner diisi JavaScript -->
       </div>
 
-      <!-- Kartu Kode Pesanan & Pengambilan -->
-      <div class="bg-white rounded-3xl p-5 shadow-sm border border-amber-100 text-center relative overflow-hidden">
-        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Kode Antrean Anda</p>
-        <h2 id="dispOrderCode" class="text-3xl font-black text-slate-900 tracking-wider font-mono mb-2">CRG-000</h2>
-        <div class="inline-flex items-center space-x-2 bg-amber-50 text-amber-800 px-3 py-1 rounded-full text-xs font-bold border border-amber-200">
-          <i class="fa-solid fa-shop"></i>
+      <!-- Kode Pesanan & Petunjuk Pengambilan -->
+      <div class="card-glass rounded-3xl p-5 shadow-sm text-center relative overflow-hidden">
+        <p class="text-[11px] font-black text-orange-600 uppercase tracking-widest mb-1">Kode Antrean Cireng Kamu</p>
+        <h2 id="dispOrderCode" class="text-3xl sm:text-4xl font-black text-slate-900 tracking-wider font-mono mb-2">CRG-000</h2>
+        <div class="inline-flex items-center space-x-2 bg-orange-100 text-orange-950 px-3 py-1 rounded-full text-xs font-bold border border-orange-200">
+          <i class="fa-solid fa-store text-orange-600"></i>
           <span>Self Pick-Up di Gerai Cireng 45 Watubelah</span>
         </div>
-        <p class="text-[11px] text-slate-400 mt-2">Tunjukkan kode ini kepada Teh Awul / Teh Egi saat mengambil pesanan.</p>
-        <div class="mt-3 pt-3 border-t border-slate-100">
-          <a href="https://wa.me/6288971947908" target="_blank" class="inline-flex items-center text-xs font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg">
-            <i class="fa-brands fa-whatsapp mr-1.5 text-sm"></i> Butuh bantuan cepat? Hubungi WA 0889-7194-7908
-          </a>
-        </div>
+        <p class="text-[11px] text-slate-500 mt-2 font-medium">Tunjukkan kode ini ke Teh Awul / Teh Egi pas kamu mau ambil cirengnya ya!</p>
       </div>
 
-      <!-- Visual Timeline Progres Antrean -->
-      <div class="bg-white rounded-3xl p-5 shadow-sm border border-amber-100">
-        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center justify-between">
-          <span>Progres Pesanan</span>
-          <span id="liveBadge" class="text-[10px] text-emerald-600 font-extrabold flex items-center">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5 animate-ping"></span> Live Update
+      <!-- Stepper Progres Penggorengan -->
+      <div class="card-glass rounded-3xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xs font-black text-slate-400 uppercase tracking-wider">Progres Penggorengan</h3>
+          <span id="liveBadge" class="text-[10px] text-emerald-600 font-black flex items-center bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5 animate-ping"></span> Live Update (5s)
           </span>
-        </h3>
+        </div>
 
-        <!-- Stepper Steps -->
-        <div class="space-y-4 relative" id="stepperContainer">
-          <!-- Step 1: Menunggu Konfirmasi -->
+        <!-- Stepper Items -->
+        <div class="space-y-4" id="stepperContainer">
           <div class="step-item flex items-start space-x-3" id="step-pending">
             <div class="step-icon w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-slate-100 text-slate-400">
               1
             </div>
             <div>
-              <p class="step-title text-xs font-bold text-slate-700">Menunggu Konfirmasi Bayar</p>
-              <p class="step-desc text-[11px] text-slate-400">Pesanan telah masuk, menunggu verifikasi bukti QRIS oleh kasir.</p>
+              <p class="step-title text-xs font-bold text-slate-700">Menunggu Verifikasi Kasir</p>
+              <p class="step-desc text-[11px] text-slate-400">Pesanan masuk ke kasir, Teh Awul / Teh Egi sedang memeriksa bukti bayar.</p>
             </div>
           </div>
 
-          <!-- Step 2: Diterima -->
           <div class="step-item flex items-start space-x-3" id="step-accepted">
             <div class="step-icon w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-slate-100 text-slate-400">
               2
             </div>
             <div>
-              <p class="step-title text-xs font-bold text-slate-700">Pesanan Diterima</p>
-              <p class="step-desc text-[11px] text-slate-400">Pembayaran terverifikasi dan pesanan masuk antrean penggorengan.</p>
+              <p class="step-title text-xs font-bold text-slate-700">Pesanan Diterima &amp; Antre</p>
+              <p class="step-desc text-[11px] text-slate-400">Pembayaran terverifikasi, cireng siap masuk ke wajan penggorengan.</p>
             </div>
           </div>
 
-          <!-- Step 3: Sedang Digoreng -->
           <div class="step-item flex items-start space-x-3" id="step-cooking">
             <div class="step-icon w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-slate-100 text-slate-400">
               3
             </div>
             <div>
-              <p class="step-title text-xs font-bold text-slate-700">Sedang Digoreng 🔥</p>
-              <p class="step-desc text-[11px] text-slate-400">Cireng sedang digoreng fresh dadakan (estimasi ±10 menit). Silakan bersiap ke gerai.</p>
+              <p class="step-title text-xs font-bold text-slate-700">Sedang Digoreng Dadakan 🔥</p>
+              <p class="step-desc text-[11px] text-slate-400">Cireng lagi digoreng anget-anget (±10 menit). Kamu bisa mulai jalan ke gerai.</p>
             </div>
           </div>
 
-          <!-- Step 4: Siap Diambil -->
           <div class="step-item flex items-start space-x-3" id="step-ready">
             <div class="step-icon w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-slate-100 text-slate-400">
               4
             </div>
             <div>
               <p class="step-title text-xs font-bold text-slate-700">Siap Diambil 🎉</p>
-              <p class="step-desc text-[11px] text-slate-400">Cireng matang hangat siap diambil di gerai!</p>
+              <p class="step-desc text-[11px] text-slate-400">Cireng matang hangat siap diserahkan di gerai Cireng 45!</p>
             </div>
           </div>
 
-          <!-- Step 5: Selesai -->
           <div class="step-item flex items-start space-x-3" id="step-completed">
             <div class="step-icon w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-slate-100 text-slate-400">
               <i class="fa-solid fa-check"></i>
             </div>
             <div>
-              <p class="step-title text-xs font-bold text-slate-700">Selesai</p>
-              <p class="step-desc text-[11px] text-slate-400">Pesanan telah diserahkan. Selamat menikmati Cireng 45!</p>
+              <p class="step-title text-xs font-bold text-slate-700">Pesanan Selesai</p>
+              <p class="step-desc text-[11px] text-slate-400">Pesanan telah diserahkan. Selamat menikmati renyahnya Cireng 45!</p>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Rincian Pesanan & Pembayaran -->
-      <div class="bg-white rounded-3xl p-5 shadow-sm border border-amber-100 space-y-3">
-        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Detail Pembelian</h3>
-        <div class="flex justify-between text-xs py-1 border-b border-slate-100">
+      <div class="card-glass rounded-3xl p-5 shadow-sm space-y-3">
+        <h3 class="text-xs font-black text-slate-400 uppercase tracking-wider">Rincian Jajanan Kamu</h3>
+        <div class="flex justify-between text-xs py-1 border-b border-orange-100">
           <span class="text-slate-500">Nama Pemesan</span>
-          <span id="dispCustName" class="font-bold text-slate-800">-</span>
+          <span id="dispCustName" class="font-bold text-slate-900">-</span>
         </div>
-        <div class="flex justify-between text-xs py-1 border-b border-slate-100">
+        <div class="flex justify-between text-xs py-1 border-b border-orange-100">
           <span class="text-slate-500">Nomor WhatsApp</span>
-          <span id="dispCustPhone" class="font-bold text-slate-800">-</span>
+          <span id="dispCustPhone" class="font-bold text-slate-900">-</span>
         </div>
-        <div class="flex justify-between text-xs py-1 border-b border-slate-100">
-          <span class="text-slate-500">Status Pembayaran</span>
-          <span id="dispPaymentStatus" class="font-extrabold text-xs px-2 py-0.5 rounded-full">-</span>
+        <div class="flex justify-between text-xs py-1 border-b border-orange-100">
+          <span class="text-slate-500">Status Bukti QRIS</span>
+          <span id="dispPaymentStatus" class="font-black text-xs px-2.5 py-0.5 rounded-full">-</span>
         </div>
-        <div id="dispNotesRow" class="text-xs py-1 border-b border-slate-100 hidden">
-          <span class="text-slate-500 block mb-0.5">Catatan Khusus:</span>
-          <p id="dispCustNotes" class="italic text-slate-700 bg-amber-50 p-2 rounded-lg"></p>
+        <div id="dispNotesRow" class="text-xs py-1 border-b border-orange-100 hidden">
+          <span class="text-slate-500 block mb-0.5 font-semibold">Catatan Khusus:</span>
+          <p id="dispCustNotes" class="italic text-slate-800 bg-orange-50 p-2.5 rounded-xl border border-orange-100"></p>
         </div>
 
         <!-- Daftar Menu -->
         <div class="pt-2">
-          <p class="text-xs font-bold text-slate-600 mb-2">Item Menu:</p>
+          <p class="text-xs font-bold text-slate-600 mb-2">Item Menu Yang Dipesan:</p>
           <div id="dispOrderItems" class="space-y-1.5">
             <!-- Diisi JavaScript -->
           </div>
         </div>
 
-        <div class="pt-3 border-t border-slate-200 flex justify-between items-center">
+        <div class="pt-3 border-t border-orange-200 flex justify-between items-center">
           <span class="text-xs font-bold text-slate-600">Total Pembayaran</span>
-          <span id="dispTotalAmount" class="text-lg font-black text-orange-600">Rp 0</span>
+          <span id="dispTotalAmount" class="text-xl font-black text-orange-600">Rp 0</span>
         </div>
       </div>
 
-      <!-- Tombol Aksi Tambahan -->
-      <div class="flex flex-col sm:flex-row gap-2 pt-2">
-        <a href="/" class="flex-1 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs py-3 rounded-2xl text-center shadow-sm transition">
-          <i class="fa-solid fa-plus mr-1"></i> Pesan Menu Lain
+      <!-- Tombol Aksi Bantuan & Pesan Lagi -->
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+        <a href="/" class="flex-1 bg-white hover:bg-orange-50 border border-orange-200 text-slate-800 font-black text-xs py-3 rounded-2xl text-center shadow-xs transition">
+          <i class="fa-solid fa-plus mr-1 text-orange-600"></i> Beli Menu Lain
         </a>
-        <a href="https://wa.me/6288971947908" target="_blank" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3 rounded-2xl text-center shadow-sm transition flex items-center justify-center">
-          <i class="fa-brands fa-whatsapp mr-1.5 text-base"></i> Chat Gerai 0889-7194-7908
+        <a href="https://wa.me/6288971947908" target="_blank" class="flex-1 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs py-3 rounded-2xl text-center shadow-md transition flex items-center justify-center">
+          <i class="fa-brands fa-whatsapp mr-1.5 text-base"></i> Hubungi WA 0889-7194-7908
         </a>
-        <button onclick="requestBrowserNotification()" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs px-4 py-3 rounded-2xl shadow-sm transition flex items-center justify-center">
-          <i class="fa-solid fa-bell mr-1.5"></i> Nyalakan Notifikasi
-        </button>
       </div>
 
     </div>

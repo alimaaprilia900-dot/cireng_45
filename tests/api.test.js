@@ -4,7 +4,7 @@ const session = require('express-session');
 const path = require('path');
 
 const { seedDatabase } = require('../src/models/seed');
-const { dbGet, dbRun } = require('../src/config/database');
+const { dbGet, dbRun, pool } = require('../src/config/database');
 const authRoutes = require('../src/routes/authRoutes');
 const menuRoutes = require('../src/routes/menuRoutes');
 const orderRoutes = require('../src/routes/orderRoutes');
@@ -249,7 +249,9 @@ const runAllTests = async () => {
     console.error('Pengujian terhenti karena kesalahan:', err);
     process.exit(1);
   } finally {
-    server.close();
+    if (server) server.close();
+    await pool.end();
+    process.exit(0);
   }
 };
 

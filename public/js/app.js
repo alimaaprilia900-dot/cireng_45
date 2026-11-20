@@ -1,4 +1,4 @@
-// State Aplikasi
+// State Aplikasi Cireng 45
 let allMenus = [];
 let currentCategory = 'Semua';
 let cart = {}; // { [menuId]: { menu, quantity, notes } }
@@ -11,7 +11,18 @@ const formatRupiah = (number) => {
   }).format(number);
 };
 
-// 1. Memuat Menu dari Server
+// 1. Cek Pesanan Aktif di LocalStorage Pembeli
+function checkActiveOrderNotice() {
+  const lastOrder = localStorage.getItem('cireng45_last_order');
+  const noticeEl = document.getElementById('activeOrderNotice');
+  if (lastOrder && noticeEl) {
+    document.getElementById('noticeOrderCode').innerText = lastOrder;
+    document.getElementById('noticeTrackLink').href = `/track?code=${encodeURIComponent(lastOrder)}`;
+    noticeEl.classList.remove('hidden');
+  }
+}
+
+// 2. Memuat Menu dari MySQL Server
 async function loadMenus() {
   const loadingEl = document.getElementById('loadingMenu');
   const gridEl = document.getElementById('menuGrid');
@@ -24,19 +35,19 @@ async function loadMenus() {
       allMenus = result.data;
       renderMenus();
     } else {
-      loadingEl.innerHTML = `<p class="text-sm text-red-500 font-semibold">Gagal memuat menu: ${result.message || 'Kesalahan data'}</p>`;
+      loadingEl.innerHTML = `<p class="text-xs text-red-500 font-bold">Gagal memuat menu: ${result.message || 'Kesalahan data'}</p>`;
     }
   } catch (err) {
     console.error('Fetch menu error:', err);
     loadingEl.innerHTML = `
-      <div class="p-4 bg-red-50 border border-red-200 rounded-2xl text-center">
-        <p class="text-sm text-red-600 font-semibold mb-2">Gagal terhubung ke server gerai.</p>
-        <button onclick="loadMenus()" class="text-xs bg-red-600 text-white font-bold px-4 py-2 rounded-xl">Coba Lagi</button>
+      <div class="p-4 bg-orange-50 border border-orange-200 rounded-2xl text-center max-w-sm mx-auto">
+        <p class="text-xs text-orange-800 font-bold mb-2">Gagal terhubung ke database Cireng 45.</p>
+        <button onclick="loadMenus()" class="text-xs bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 py-2 rounded-xl shadow">Coba Lagi</button>
       </div>`;
   }
 }
 
-// 2. Render Kartu Menu
+// 3. Render Kartu Menu dengan Desain Hangat & Menggugah Selera
 function renderMenus() {
   const loadingEl = document.getElementById('loadingMenu');
   const gridEl = document.getElementById('menuGrid');
@@ -50,9 +61,11 @@ function renderMenus() {
 
   if (filtered.length === 0) {
     gridEl.innerHTML = `
-      <div class="col-span-full py-10 text-center text-slate-400">
-        <i class="fa-solid fa-utensils text-3xl mb-2 text-slate-300"></i>
-        <p class="text-sm font-medium">Belum ada menu di kategori ini.</p>
+      <div class="col-span-full py-12 text-center text-slate-400">
+        <div class="w-16 h-16 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center mx-auto mb-2 text-2xl">
+          <i class="fa-solid fa-utensils"></i>
+        </div>
+        <p class="text-xs font-bold text-slate-600">Belum ada menu di kategori ini.</p>
       </div>`;
     return;
   }
@@ -61,53 +74,71 @@ function renderMenus() {
     const isAvail = menu.is_available === 1;
     const inCart = cart[menu.id] ? cart[menu.id].quantity : 0;
 
-    return `
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-100/80 flex flex-col justify-between transition hover:shadow-md ${!isAvail ? 'opacity-70 bg-slate-50' : ''}">
-        <div class="flex space-x-3.5">
-          <!-- Gambar Produk -->
-          <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 bg-amber-50 rounded-xl overflow-hidden border border-amber-100 flex items-center justify-center">
-            <img src="${menu.image_path || '/images/cireng-rujak.svg'}" alt="${menu.name}" class="w-full h-full object-cover">
-            <!-- Badge Ketersediaan -->
-            <span class="absolute top-1.5 left-1.5 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-sm ${
-              isAvail ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white'
-            }">
-              ${isAvail ? 'Tersedia' : 'Habis'}
-            </span>
-          </div>
+    // Custom Tag Badge
+    let customTag = '';
+    if (menu.name.includes('Ayam Suwir Pedas')) {
+      customTag = '<span class="bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">🔥 Favorit Juara</span>';
+    } else if (menu.name.includes('Keju Lumer')) {
+      customTag = '<span class="bg-amber-500 text-amber-950 text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">🧀 Mozarella Lumer</span>';
+    } else if (menu.name.includes('Jando Sapi')) {
+      customTag = '<span class="bg-amber-800 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">🥩 Jando Gurih</span>';
+    } else if (menu.name.includes('Kuah Keju')) {
+      customTag = '<span class="bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">✨ Menu Spesial</span>';
+    } else if (menu.name.includes('Es Teh Sejahtera')) {
+      customTag = '<span class="bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">🧊 Cuma 2,5 Ribu</span>';
+    }
 
-          <!-- Informasi Menu -->
-          <div class="flex-1 min-w-0">
-            <div class="flex items-start justify-between">
-              <h3 class="font-extrabold text-sm sm:text-base text-slate-800 leading-snug line-clamp-2">${menu.name}</h3>
+    return `
+      <div class="card-glass rounded-3xl p-4 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group ${!isAvail ? 'opacity-65 bg-slate-100/80' : ''}">
+        <div>
+          <div class="flex space-x-3.5">
+            <!-- Gambar Produk -->
+            <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 bg-gradient-to-br from-amber-100 to-orange-100 rounded-2xl overflow-hidden border border-orange-200/80 flex items-center justify-center p-1">
+              <img src="${menu.image_path || '/images/cireng-rujak.svg'}" alt="${menu.name}" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition duration-300">
+              <!-- Badge Ketersediaan -->
+              <span class="absolute top-1.5 left-1.5 text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm ${
+                isAvail ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'
+              }">
+                ${isAvail ? 'Tersedia' : 'Habis'}
+              </span>
             </div>
-            <p class="text-[11px] text-slate-500 mt-1 line-clamp-2 leading-relaxed">${menu.description || ''}</p>
-            <p class="text-sm font-black text-orange-600 mt-2">${formatRupiah(menu.price)}</p>
+
+            <!-- Rincian Produk -->
+            <div class="flex-1 min-w-0">
+              <div class="mb-1 flex items-center gap-1.5 flex-wrap">
+                ${customTag}
+              </div>
+              <h3 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug line-clamp-2">${menu.name}</h3>
+              <p class="text-[11px] text-slate-500 mt-1 line-clamp-2 leading-relaxed font-medium">${menu.description || ''}</p>
+              <p class="text-sm sm:text-base font-black text-orange-600 mt-2 tracking-tight">${formatRupiah(menu.price)}</p>
+            </div>
           </div>
         </div>
 
-        <!-- Tombol Aksi Tambah ke Keranjang -->
-        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
-          <span class="text-[11px] font-semibold text-slate-400">
-            ${isAvail ? 'Fresh Made-to-order' : 'Stok habis sementara'}
+        <!-- Tombol Tambah ke Keranjang -->
+        <div class="mt-3 pt-3 border-t border-orange-100/80 flex items-center justify-between">
+          <span class="text-[11px] font-bold text-amber-900/60 flex items-center">
+            <i class="fa-solid fa-fire-burner mr-1 text-orange-500"></i>
+            ${isAvail ? 'Goreng dadakan' : 'Stok habis hari ini'}
           </span>
 
           ${!isAvail ? `
             <button disabled class="text-xs font-bold px-4 py-2 bg-slate-200 text-slate-400 rounded-xl cursor-not-allowed">
-              Stok Habis
+              Habis
             </button>
           ` : inCart > 0 ? `
-            <div class="flex items-center space-x-2 bg-orange-50 border border-orange-200 rounded-xl p-1">
-              <button onclick="decrementItem(${menu.id})" class="w-7 h-7 bg-white text-orange-600 font-black rounded-lg shadow-sm flex items-center justify-center active:scale-95">
+            <div class="flex items-center space-x-2 bg-orange-100/70 border border-orange-300 rounded-xl p-1 shadow-xs">
+              <button onclick="decrementItem(${menu.id})" class="w-7 h-7 bg-white text-orange-600 font-black rounded-lg shadow-xs flex items-center justify-center active:scale-95">
                 <i class="fa-solid fa-minus text-xs"></i>
               </button>
-              <span class="text-xs font-extrabold text-orange-700 w-5 text-center">${inCart}</span>
-              <button onclick="incrementItem(${menu.id})" class="w-7 h-7 bg-orange-600 text-white font-black rounded-lg shadow-sm flex items-center justify-center active:scale-95">
+              <span class="text-xs font-black text-orange-800 w-5 text-center">${inCart}</span>
+              <button onclick="incrementItem(${menu.id})" class="w-7 h-7 bg-orange-600 text-white font-black rounded-lg shadow-xs flex items-center justify-center active:scale-95">
                 <i class="fa-solid fa-plus text-xs"></i>
               </button>
             </div>
           ` : `
-            <button onclick="addToCart(${menu.id})" class="text-xs font-bold px-4 py-2 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white rounded-xl shadow-sm transition flex items-center">
-              <i class="fa-solid fa-plus mr-1.5"></i> Tambah
+            <button onclick="addToCart(${menu.id})" class="text-xs font-black px-4 py-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 active:scale-95 text-white rounded-xl shadow-md transition flex items-center">
+              <i class="fa-solid fa-plus mr-1.5"></i> Pesan
             </button>
           `}
         </div>
@@ -116,20 +147,20 @@ function renderMenus() {
   }).join('');
 }
 
-// 3. Filter Kategori Menu
+// 4. Filter Kategori
 function filterCategory(cat) {
   currentCategory = cat;
   document.querySelectorAll('#categoryTabs .cat-pill').forEach(btn => {
     if (btn.innerText.includes(cat) || (cat === 'Semua' && btn.innerText.includes('Semua'))) {
-      btn.className = 'cat-pill active px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition shadow-sm bg-orange-600 text-white';
+      btn.className = 'cat-pill active px-4 py-2 rounded-2xl text-xs font-black whitespace-nowrap transition shadow-sm bg-orange-600 text-white border border-orange-600';
     } else {
-      btn.className = 'cat-pill px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition shadow-sm bg-white text-slate-700 hover:bg-orange-100';
+      btn.className = 'cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-orange-50 border border-orange-200';
     }
   });
   renderMenus();
 }
 
-// 4. Cart Operations
+// 5. Operasi Keranjang Belanja
 function addToCart(menuId) {
   const menu = allMenus.find(m => m.id === menuId);
   if (!menu || menu.is_available !== 1) return;
@@ -191,7 +222,7 @@ function updateCartUI() {
   }
 }
 
-// 5. Checkout Modal & Bukti Bayar
+// 6. Modal Checkout
 function openCheckoutModal() {
   const modal = document.getElementById('checkoutModal');
   const listEl = document.getElementById('checkoutItemList');
@@ -202,13 +233,13 @@ function openCheckoutModal() {
   const totalPrice = items.reduce((acc, it) => acc + (it.menu.price * it.quantity), 0);
 
   listEl.innerHTML = items.map(it => `
-    <div class="p-2.5 bg-white rounded-xl border border-slate-100 space-y-2">
+    <div class="p-2.5 bg-white rounded-xl border border-orange-100 space-y-2 shadow-xs">
       <div class="flex items-center justify-between">
         <div class="flex-1 pr-2">
           <p class="text-xs font-bold text-slate-800">${it.menu.name}</p>
           <p class="text-[11px] font-semibold text-orange-600">${formatRupiah(it.menu.price)} × ${it.quantity} = ${formatRupiah(it.menu.price * it.quantity)}</p>
         </div>
-        <div class="flex items-center space-x-1.5 bg-slate-50 border border-slate-200 rounded-lg p-1">
+        <div class="flex items-center space-x-1.5 bg-orange-50 border border-orange-200 rounded-lg p-1">
           <button onclick="decrementItem(${it.menu.id}); openCheckoutModal();" class="w-6 h-6 bg-white text-slate-600 rounded flex items-center justify-center shadow-xs">
             <i class="fa-solid fa-minus text-[10px]"></i>
           </button>
@@ -218,7 +249,7 @@ function openCheckoutModal() {
           </button>
         </div>
       </div>
-      <input type="text" value="${it.notes || ''}" onchange="updateItemNotes(${it.menu.id}, this.value)" placeholder="Catatan item (cth: bumbu dipisah / sedang)" class="w-full text-[11px] px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-500">
+      <input type="text" value="${it.notes || ''}" onchange="updateItemNotes(${it.menu.id}, this.value)" placeholder="Catatan (cth: bumbu dipisah / sedang)" class="w-full text-[11px] px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-500">
     </div>
   `).join('');
 
@@ -260,10 +291,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  checkActiveOrderNotice();
   loadMenus();
 });
 
-// 6. Kirim Pesanan (Submit Order)
+// 7. Kirim Pesanan (Simpan ke MySQL & Arahkan ke Pelacak)
 async function submitOrder() {
   const custName = document.getElementById('custName').value.trim();
   const custPhone = document.getElementById('custPhone').value.trim();
@@ -272,13 +304,13 @@ async function submitOrder() {
   const submitBtn = document.getElementById('submitOrderBtn');
 
   if (!custName) {
-    alert('Silakan masukkan Nama Pemesan untuk identifikasi antrean.');
+    alert('Silakan tulis Nama Pemesan untuk identifikasi antrean cireng kamu.');
     document.getElementById('custName').focus();
     return;
   }
 
   if (!custPhone) {
-    alert('Silakan masukkan Nomor WhatsApp/HP untuk konfirmasi pesanan.');
+    alert('Silakan tulis Nomor WhatsApp/HP untuk konfirmasi antrean.');
     document.getElementById('custPhone').focus();
     return;
   }
@@ -307,7 +339,7 @@ async function submitOrder() {
 
   try {
     submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Mengirim...';
+    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Mengirim pesanan...';
 
     const res = await fetch('/api/orders', {
       method: 'POST',
@@ -321,25 +353,24 @@ async function submitOrder() {
         window.cirengAudio.playChime();
       }
 
-      // Simpan kode pesanan terakhir di localStorage pembeli
+      // Simpan kode pesanan di localStorage pembeli
       localStorage.setItem('cireng45_last_order', result.order_code);
 
       // Bersihkan keranjang
       cart = {};
       updateCartUI();
 
-      // Arahkan langsung ke halaman pelacakan pesanan
+      // Alihkan langsung ke halaman pelacakan
       window.location.href = `/track?code=${encodeURIComponent(result.order_code)}`;
     } else {
       alert(`Pemesanan gagal: ${result.message}`);
       submitBtn.disabled = false;
-      submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i> Kirim Pesanan';
+      submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i> Kirim Pesanan Sekarang';
     }
   } catch (err) {
     console.error('Submit order error:', err);
-    alert('Terjadi kendala jaringan saat mengirim pesanan. Silakan periksa koneksi internet Anda.');
+    alert('Terjadi kendala jaringan saat mengirim pesanan.');
     submitBtn.disabled = false;
-    submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i> Kirim Pesanan';
+    submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i> Kirim Pesanan Sekarang';
   }
 }
-

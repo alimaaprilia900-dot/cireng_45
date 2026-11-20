@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { dbGet, dbAll, dbRun, db } = require('../config/database');
+const { dbGet, dbAll, pool } = require('../config/database');
 const { uploadProof } = require('../middlewares/upload');
 
 // Helper untuk format kode pesanan: CRG-YYYYMMDD-XXX
@@ -31,8 +31,9 @@ const generateOrderCode = async () => {
   return `${datePrefix}${sequenceFormatted}`;
 };
 
-// POST /api/orders - Publik (Pembeli): Membuat Pesanan Baru & Konfirmasi QRIS
+// POST /api/orders - Publik (Pembeli): Membuat Pesanan Baru & Masuk Antrean MySQL
 router.post('/', uploadProof.single('payment_proof'), async (req, res) => {
+  const conn = await pool.getConnection();
   try {
     const { customer_name, customer_phone, notes, cart_data } = req.body;
 
@@ -41,14 +42,14 @@ router.post('/', uploadProof.single('payment_proof'), async (req, res) => {
     }
 
     if (!customer_phone || !customer_phone.trim()) {
-      return res.status(400).json({ success: false, message: 'Nomor WhatsApp/HP wajib diisi untuk konfirmasi pengambilan.' });
+      return res.status(400).json({ success: false, message: 'Nomor WhatsApp/HP wajib diisi untuk konfirmasi antrean.' });
     }
 
     let parsedCart = [];
     try {
       parsedCart = typeof cart_data === 'string' ? JSON.parse(cart_data) : cart_data;
     } catch (e) {
-      return res.status(400).json({ success: false, message: 'Format data keranjang pesanan tidak valid.' });
+      return res.status(400).json({ success: false, message: 'Format data keranjang belanja tidak valid.' });
     }
 
     if (!Array.isArray(parsedCart) || parsedCart.length === 0) {
@@ -60,22 +61,23 @@ router.post('/', uploadProof.single('payment_proof'), async (req, res) => {
     let calculatedTotal = 0;
 
     for (const item of parsedCart) {
-      const menu = await dbGet('SELECT * FROM menus WHERE id = ?', [item.menu_id]);
+      const [menuRows] = await conn.execute('SELECT * FROM menus WHERE id = ?', [item.menu_id]);
+      const menu = menuRows[0];
+
       if (!menu) {
         return res.status(400).json({ success: false, message: `Menu dengan ID ${item.menu_id} tidak ditemukan.` });
       }
 
-      // FR-01: Menu berstatus Habis otomatis ditolak
       if (menu.is_available !== 1) {
         return res.status(400).json({
           success: false,
-          message: `Maaf, menu "${menu.name}" baru saja habis. Silakan sesuaikan keranjang belanja Anda.`
+          message: `Maaf, varian "${menu.name}" baru saja habis. Silakan pilih varian cireng lainnya.`
         });
       }
 
       const qty = parseInt(item.quantity, 10);
       if (isNaN(qty) || qty <= 0) {
-        return res.status(400).json({ success: false, message: `Kuantitas untuk menu "${menu.name}" tidak valid.` });
+        return res.status(400).json({ success: false, message: `Jumlah pesanan untuk "${menu.name}" tidak valid.` });
       }
 
       const subtotal = menu.price * qty;
@@ -94,57 +96,49 @@ router.post('/', uploadProof.single('payment_proof'), async (req, res) => {
     const orderCode = await generateOrderCode();
     const paymentProofPath = req.file ? `/uploads/proofs/${req.file.filename}` : null;
 
-    // Simpan order dan order_items dalam transaksi SQLite
-    await new Promise((resolve, reject) => {
-      db.serialize(async () => {
-        try {
-          db.run('BEGIN TRANSACTION');
+    // Transaksi ACID MySQL
+    await conn.beginTransaction();
 
-          const orderInsert = await dbRun(
-            `INSERT INTO orders (
-              order_code, customer_name, customer_phone, total_amount, payment_proof, 
-              payment_status, order_status, notes
-            ) VALUES (?, ?, ?, ?, ?, 'pending_verification', 'pending', ?)`,
-            [
-              orderCode,
-              customer_name.trim(),
-              customer_phone.trim(),
-              calculatedTotal,
-              paymentProofPath,
-              notes ? notes.trim() : null
-            ]
-          );
+    const [orderResult] = await conn.execute(
+      `INSERT INTO orders (
+        order_code, customer_name, customer_phone, total_amount, payment_proof, 
+        payment_status, order_status, notes
+      ) VALUES (?, ?, ?, ?, ?, 'pending_verification', 'pending', ?)`,
+      [
+        orderCode,
+        customer_name.trim(),
+        customer_phone.trim(),
+        calculatedTotal,
+        paymentProofPath,
+        notes ? notes.trim() : null
+      ]
+    );
 
-          const orderId = orderInsert.lastID;
+    const orderId = orderResult.insertId;
 
-          for (const it of validatedItems) {
-            await dbRun(
-              `INSERT INTO order_items (order_id, menu_id, menu_name, quantity, unit_price, subtotal, notes)
-               VALUES (?, ?, ?, ?, ?, ?, ?)`,
-              [orderId, it.menu_id, it.menu_name, it.quantity, it.unit_price, it.subtotal, it.notes]
-            );
-          }
+    for (const it of validatedItems) {
+      await conn.execute(
+        `INSERT INTO order_items (order_id, menu_id, menu_name, quantity, unit_price, subtotal, notes)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        [orderId, it.menu_id, it.menu_name, it.quantity, it.unit_price, it.subtotal, it.notes]
+      );
+    }
 
-          db.run('COMMIT', (commitErr) => {
-            if (commitErr) reject(commitErr);
-            else resolve(orderId);
-          });
-        } catch (err) {
-          db.run('ROLLBACK');
-          reject(err);
-        }
-      });
-    });
+    await conn.commit();
+    console.log(`Pesanan baru berhasil disimpan di MySQL: ${orderCode} (Rp ${calculatedTotal})`);
 
     return res.status(201).json({
       success: true,
-      message: 'Pesanan berhasil dibuat dan masuk ke antrean Cireng 45.',
+      message: 'Pesanan berhasil dikirim dan tersimpan di database Cireng 45.',
       order_code: orderCode,
       total_amount: calculatedTotal
     });
   } catch (error) {
-    console.error('Error saat membuat pesanan:', error);
-    return res.status(500).json({ success: false, message: 'Gagal membuat pesanan. Silakan coba beberapa saat lagi.' });
+    await conn.rollback();
+    console.error('Error saat membuat pesanan di MySQL:', error);
+    return res.status(500).json({ success: false, message: 'Gagal memproses pesanan. Silakan coba kembali.' });
+  } finally {
+    conn.release();
   }
 });
 
@@ -174,4 +168,3 @@ router.get('/track/:order_code', async (req, res) => {
 });
 
 module.exports = router;
-

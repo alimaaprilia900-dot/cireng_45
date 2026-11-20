@@ -1,66 +1,47 @@
-const sqlite3 = require('sqlite3').verbose();
-const path = require('path');
-const fs = require('fs');
+const mysql = require('mysql2/promise');
+require('dotenv').config();
 
-const dbDir = path.join(__dirname, '../../data');
-if (!fs.existsSync(dbDir)) {
-  fs.mkdirSync(dbDir, { recursive: true });
-}
-
-const dbPath = path.join(dbDir, 'cireng45.sqlite');
-const db = new sqlite3.Database(dbPath, (err) => {
-  if (err) {
-    console.error('Gagal menghubungkan ke database SQLite:', err.message);
-  } else {
-    console.log('Terhubung ke database SQLite Cireng 45:', dbPath);
-  }
+const pool = mysql.createPool({
+  host: process.env.DB_HOST || '127.0.0.1',
+  port: parseInt(process.env.DB_PORT, 10) || 3306,
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD !== undefined ? process.env.DB_PASSWORD : '',
+  database: process.env.DB_NAME || 'cireng45',
+  waitForConnections: true,
+  connectionLimit: 15,
+  queueLimit: 0,
+  multipleStatements: true
 });
 
-// Aktifkan foreign keys
-db.run('PRAGMA foreign_keys = ON');
-
-// Promisified database helpers untuk prepared statements aman
-const dbRun = (sql, params = []) => {
-  return new Promise((resolve, reject) => {
-    db.run(sql, params, function (err) {
-      if (err) return reject(err);
-      resolve({ lastID: this.lastID, changes: this.changes });
-    });
-  });
+// Promisified database helpers untuk query aman dengan prepared statements
+const dbRun = async (sql, params = []) => {
+  const [result] = await pool.execute(sql, params);
+  return {
+    lastID: result.insertId,
+    insertId: result.insertId,
+    changes: result.affectedRows,
+    affectedRows: result.affectedRows
+  };
 };
 
-const dbGet = (sql, params = []) => {
-  return new Promise((resolve, reject) => {
-    db.get(sql, params, (err, row) => {
-      if (err) return reject(err);
-      resolve(row);
-    });
-  });
+const dbGet = async (sql, params = []) => {
+  const [rows] = await pool.execute(sql, params);
+  return rows.length > 0 ? rows[0] : null;
 };
 
-const dbAll = (sql, params = []) => {
-  return new Promise((resolve, reject) => {
-    db.all(sql, params, (err, rows) => {
-      if (err) return reject(err);
-      resolve(rows);
-    });
-  });
+const dbAll = async (sql, params = []) => {
+  const [rows] = await pool.execute(sql, params);
+  return rows;
 };
 
-const dbExec = (sql) => {
-  return new Promise((resolve, reject) => {
-    db.exec(sql, (err) => {
-      if (err) return reject(err);
-      resolve();
-    });
-  });
+const dbExec = async (sql) => {
+  return await pool.query(sql);
 };
 
 module.exports = {
-  db,
+  pool,
   dbRun,
   dbGet,
   dbAll,
   dbExec
 };
-

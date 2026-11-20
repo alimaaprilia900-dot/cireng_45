@@ -11,7 +11,7 @@ const formatRupiah = (number) => {
   }).format(number);
 };
 
-// Ambil kode pesanan dari URL query atau localStorage
+// Inisialisasi: Ambil kode pesanan dari URL atau localStorage
 function initTracker() {
   const params = new URLSearchParams(window.location.search);
   const codeParam = params.get('code');
@@ -38,7 +38,7 @@ function initTracker() {
 function searchOrderByInput() {
   const inputVal = document.getElementById('orderCodeInput').value.trim();
   if (!inputVal) {
-    alert('Silakan ketikkan kode pesanan Anda.');
+    alert('Ketik kode pesanan kamu terlebih dahulu.');
     return;
   }
   currentOrderCode = inputVal.toUpperCase();
@@ -49,7 +49,7 @@ function searchOrderByInput() {
   startPolling();
 }
 
-// Polling setiap 5 detik
+// Polling status setiap 5 detik
 function startPolling() {
   if (pollingTimer) clearInterval(pollingTimer);
   pollingTimer = setInterval(() => {
@@ -79,7 +79,7 @@ async function fetchOrderStatus(isInitial = false) {
       document.getElementById('trackingContent').classList.remove('hidden');
       renderOrderDetails(result.data);
 
-      // Cek transisi status untuk memicu audio & notifikasi
+      // Cek transisi status untuk audio chime / fanfare
       handleStatusTransition(result.data.order_status, result.data);
     } else {
       document.getElementById('trackingNotFound').classList.remove('hidden');
@@ -95,12 +95,12 @@ function handleStatusTransition(newStatus, order) {
   if (lastKnownStatus && lastKnownStatus !== newStatus) {
     if (newStatus === 'cooking') {
       if (window.cirengAudio) window.cirengAudio.playChime();
-      showBrowserPush('Cireng Sedang Digoreng! 🔥', `Pesanan ${order.order_code} sedang digoreng fresh. Silakan bersiap ke gerai.`);
+      showBrowserPush('Cireng Lagi Digoreng Dadakan! 🔥', `Pesanan ${order.order_code} sedang digoreng fresh. Silakan mulai jalan ke gerai.`);
     } else if (newStatus === 'ready') {
       if (window.cirengAudio) window.cirengAudio.playReadyFanfare();
-      showBrowserPush('Pesanan SIAP DIAMBIL! 🎉', `Cireng Anda sudah matang dan siap diambil di gerai!`);
+      showBrowserPush('Cireng Siap Diambil! 🎉', `Cireng kamu sudah matang dan siap diambil di gerai Teh Awul & Teh Egi.`);
     } else if (newStatus === 'cancelled') {
-      alert(`Pesanan ${order.order_code} dibatalkan oleh kasir gerai. Alasan: ${order.cancel_reason || 'Bahan baku habis'}`);
+      alert(`Pesanan ${order.order_code} dibatalkan: ${order.cancel_reason || 'Bahan baku habis'}`);
     }
   }
   lastKnownStatus = newStatus;
@@ -124,26 +124,26 @@ function renderOrderDetails(order) {
   // Status Pembayaran Badge
   const payBadge = document.getElementById('dispPaymentStatus');
   if (order.payment_status === 'verified') {
-    payBadge.className = 'font-extrabold text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
-    payBadge.innerText = 'Sudah Terverifikasi';
+    payBadge.className = 'font-black text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+    payBadge.innerText = 'Lunas Terverifikasi';
   } else if (order.payment_status === 'rejected') {
-    payBadge.className = 'font-extrabold text-xs px-2.5 py-0.5 rounded-full bg-red-100 text-red-700';
+    payBadge.className = 'font-black text-xs px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-300';
     payBadge.innerText = 'Bukti Ditolak';
   } else {
-    payBadge.className = 'font-extrabold text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700';
-    payBadge.innerText = 'Menunggu Verifikasi Kasir';
+    payBadge.className = 'font-black text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300';
+    payBadge.innerText = 'Menunggu Dicek Kasir';
   }
 
   // Items List
   const itemsContainer = document.getElementById('dispOrderItems');
   if (order.items && order.items.length > 0) {
     itemsContainer.innerHTML = order.items.map(it => `
-      <div class="flex justify-between items-start text-xs bg-slate-50 p-2 rounded-xl">
+      <div class="flex justify-between items-start text-xs bg-orange-50/60 p-2.5 rounded-xl border border-orange-100/80">
         <div>
-          <span class="font-bold text-slate-800">${it.quantity}x ${it.menu_name}</span>
-          ${it.notes ? `<p class="text-[10px] text-slate-500 italic">"${it.notes}"</p>` : ''}
+          <span class="font-extrabold text-slate-800">${it.quantity}x ${it.menu_name}</span>
+          ${it.notes ? `<p class="text-[10px] text-slate-500 italic">Catatan: "${it.notes}"</p>` : ''}
         </div>
-        <span class="font-bold text-slate-700">${formatRupiah(it.subtotal)}</span>
+        <span class="font-black text-slate-700">${formatRupiah(it.subtotal)}</span>
       </div>
     `).join('');
   }
@@ -158,14 +158,13 @@ function updateTimelineUI(status, cancelReason) {
   const currentIndex = steps.indexOf(status);
 
   if (status === 'cancelled') {
-    banner.className = 'p-4 rounded-2xl shadow-sm text-center bg-red-500 text-white';
+    banner.className = 'p-5 rounded-3xl shadow-md text-center bg-gradient-to-r from-red-600 to-rose-700 text-white';
     banner.innerHTML = `
-      <i class="fa-solid fa-ban text-2xl mb-1"></i>
-      <h3 class="font-extrabold text-base">Pesanan Dibatalkan</h3>
-      <p class="text-xs text-red-100 mt-1">Alasan: "${cancelReason || 'Konfirmasi dibatalkan oleh kasir'}"</p>
+      <i class="fa-solid fa-ban text-3xl mb-1"></i>
+      <h3 class="font-black text-base">Pesanan Dibatalkan</h3>
+      <p class="text-xs text-red-100 mt-1 font-medium">Alasan: "${cancelReason || 'Dibatalkan oleh kasir'}"</p>
     `;
 
-    // Reset stepper icons
     steps.forEach(st => {
       const el = document.getElementById(`step-${st}`);
       if (el) el.classList.add('opacity-40');
@@ -173,45 +172,44 @@ function updateTimelineUI(status, cancelReason) {
     return;
   }
 
-  // Konfigurasi Banner Berdasarkan Status
   if (status === 'pending') {
-    banner.className = 'p-4 rounded-2xl shadow-sm text-center bg-amber-500 text-white';
+    banner.className = 'p-5 rounded-3xl shadow-md text-center bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white';
     banner.innerHTML = `
-      <i class="fa-solid fa-hourglass-half text-2xl mb-1"></i>
-      <h3 class="font-extrabold text-base">Menunggu Verifikasi Pembayaran</h3>
-      <p class="text-xs text-amber-100 mt-1">Teh Awul / Teh Egi sedang memeriksa bukti pembayaran QRIS Anda.</p>
+      <i class="fa-solid fa-hourglass-half text-3xl mb-1.5 animate-spin"></i>
+      <h3 class="font-black text-base">Menunggu Verifikasi Kasir</h3>
+      <p class="text-xs text-amber-100 mt-1 font-medium">Teh Awul &amp; Teh Egi sedang memeriksa bukti pembayaran QRIS kamu.</p>
     `;
   } else if (status === 'accepted') {
-    banner.className = 'p-4 rounded-2xl shadow-sm text-center bg-blue-600 text-white';
+    banner.className = 'p-5 rounded-3xl shadow-md text-center bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white';
     banner.innerHTML = `
-      <i class="fa-solid fa-circle-check text-2xl mb-1"></i>
-      <h3 class="font-extrabold text-base">Pesanan Diterima &amp; Antre</h3>
-      <p class="text-xs text-blue-100 mt-1">Pesanan Anda masuk ke antrean masak. Cireng akan segera digoreng.</p>
+      <i class="fa-solid fa-circle-check text-3xl mb-1.5"></i>
+      <h3 class="font-black text-base">Pesanan Diterima! Masuk Antrean Wajan</h3>
+      <p class="text-xs text-blue-100 mt-1 font-medium">Pembayaran kamu sudah cocok. Adonan cireng lagi disiapkan buat digoreng.</p>
     `;
   } else if (status === 'cooking') {
-    banner.className = 'p-4 rounded-2xl shadow-sm text-center bg-orange-600 text-white pulse-alert';
+    banner.className = 'p-5 rounded-3xl shadow-lg text-center bg-gradient-to-r from-orange-600 via-red-600 to-amber-600 text-white animate-sizzle';
     banner.innerHTML = `
-      <i class="fa-solid fa-fire text-2xl mb-1 text-yellow-300"></i>
-      <h3 class="font-extrabold text-base">Cireng Sedang Digoreng Dadakan!</h3>
-      <p class="text-xs text-orange-100 mt-1">Estimasi ±10 menit. Silakan berjalan menuju gerai Cireng 45 Watubelah.</p>
+      <i class="fa-solid fa-fire text-3xl mb-1.5 text-yellow-300"></i>
+      <h3 class="font-black text-lg">Cireng Lagi Digoreng Dadakan! 🔥</h3>
+      <p class="text-xs text-orange-100 mt-1 font-medium">Estimasi ±10 menit biar renyah maksimal. Kamu bisa mulai jalan santai ke gerai.</p>
     `;
   } else if (status === 'ready') {
-    banner.className = 'p-4 rounded-2xl shadow-lg text-center bg-emerald-600 text-white pulse-alert';
+    banner.className = 'p-5 rounded-3xl shadow-xl text-center bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 text-white';
     banner.innerHTML = `
-      <i class="fa-solid fa-bell text-2xl mb-1 text-yellow-300 animate-bounce"></i>
-      <h3 class="font-extrabold text-lg">PESANAN SIAP DIAMBIL! 🎉</h3>
-      <p class="text-xs text-emerald-100 mt-1">Cireng matang hangat siap diserahkan. Tunjukkan kode ke kasir sekarang!</p>
+      <i class="fa-solid fa-bell text-3xl mb-1.5 text-yellow-300 animate-bounce"></i>
+      <h3 class="font-black text-xl tracking-tight">YUHUU! CIRENG SIAP DIAMBIL! 🎉</h3>
+      <p class="text-xs text-emerald-100 mt-1 font-medium">Cireng matang anget siap diserahkan! Tunjukkan kode pesanan ke kasir sekarang ya.</p>
     `;
   } else if (status === 'completed') {
-    banner.className = 'p-4 rounded-2xl shadow-sm text-center bg-slate-800 text-white';
+    banner.className = 'p-5 rounded-3xl shadow-md text-center bg-gradient-to-r from-slate-900 to-slate-800 text-white';
     banner.innerHTML = `
-      <i class="fa-solid fa-circle-check text-2xl mb-1 text-emerald-400"></i>
-      <h3 class="font-extrabold text-base">Pesanan Telah Selesai</h3>
-      <p class="text-xs text-slate-300 mt-1">Terima kasih telah memesan di UMKM Cireng 45 Watubelah!</p>
+      <i class="fa-solid fa-circle-check text-3xl mb-1.5 text-emerald-400"></i>
+      <h3 class="font-black text-base">Pesanan Telah Selesai Diserahkan</h3>
+      <p class="text-xs text-slate-300 mt-1 font-medium">Selamat menikmati renyahnya Cireng 45! Ditunggu pesanan berikutnya ya.</p>
     `;
   }
 
-  // Update Visual Stepper
+  // Update Stepper
   steps.forEach((st, idx) => {
     const stepEl = document.getElementById(`step-${st}`);
     if (!stepEl) return;
@@ -220,18 +218,15 @@ function updateTimelineUI(status, cancelReason) {
     const titleEl = stepEl.querySelector('.step-title');
 
     if (idx < currentIndex) {
-      // Step lewat (Selesai)
       stepEl.className = 'step-item flex items-start space-x-3 opacity-100';
       iconEl.className = 'step-icon w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-emerald-500 text-white shadow-sm';
       iconEl.innerHTML = '<i class="fa-solid fa-check"></i>';
       titleEl.className = 'step-title text-xs font-bold text-slate-900';
     } else if (idx === currentIndex) {
-      // Step aktif saat ini
       stepEl.className = 'step-item flex items-start space-x-3 opacity-100';
       iconEl.className = 'step-icon w-8 h-8 rounded-full flex items-center justify-center text-xs font-black bg-orange-600 text-white ring-4 ring-orange-200 shadow-md';
-      titleEl.className = 'step-title text-xs font-extrabold text-orange-600';
+      titleEl.className = 'step-title text-xs font-black text-orange-600';
     } else {
-      // Step belum tercapai
       stepEl.className = 'step-item flex items-start space-x-3 opacity-40';
       iconEl.className = 'step-icon w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-slate-100 text-slate-400';
       titleEl.className = 'step-title text-xs font-bold text-slate-500';
@@ -239,15 +234,14 @@ function updateTimelineUI(status, cancelReason) {
   });
 }
 
-// Request Browser Web Push Notification
 function requestBrowserNotification() {
   if (!('Notification' in window)) {
-    alert('Browser Anda tidak mendukung notifikasi push.');
+    alert('Browser kamu belum mendukung notifikasi push.');
     return;
   }
   Notification.requestPermission().then(permission => {
     if (permission === 'granted') {
-      alert('Notifikasi aktif! Kami akan memberi tahu Anda ketika cireng sedang digoreng dan siap diambil.');
+      alert('Notifikasi aktif! Kami bakal kasih tau begitu cireng mulai digoreng dan siap diambil.');
     }
   });
 }
@@ -275,4 +269,3 @@ function toggleAudio() {
 }
 
 document.addEventListener('DOMContentLoaded', initTracker);
-

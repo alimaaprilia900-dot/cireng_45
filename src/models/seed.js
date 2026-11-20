@@ -5,7 +5,7 @@ const { initSchema } = require('./schema');
 const seedDatabase = async () => {
   await initSchema();
 
-  // 1. Seed Admin
+  // 1. Seed Admin Teh Awul & Teh Egi jika belum ada
   const existingAdmin = await dbGet('SELECT id FROM users WHERE username = ?', ['admin']);
   if (!existingAdmin) {
     const hashedPassword = await bcrypt.hash('admin123', 10);
@@ -13,16 +13,15 @@ const seedDatabase = async () => {
       `INSERT INTO users (name, username, password, role) VALUES (?, ?, ?, ?)`,
       ['Teh Awul & Teh Egi (Gerai Cireng 45)', 'admin', hashedPassword, 'admin']
     );
-    console.log('Akun default admin berhasil dibuat: admin / admin123');
+    console.log('Akun default kasir berhasil dibuat: admin / admin123');
   }
 
-  // 2. Sinkronisasi Menu Resmi Cireng 45 Sesuai Ketentuan Terkini:
-  // - Varian cireng banyak, harga start Rp 2.000
+  // 2. Daftar Menu Resmi UMKM Cireng 45 Watubelah
+  // - Varian cireng melimpah, start Rp 2.000
   // - Kecuali Keju Rp 3.000 & Jando Rp 3.000
-  // - Tidak ada Cireng Rujak dan Cireng Crispy
-  // - Ada Cireng Kuah Keju (Rp 10.000)
-  // - Es Teh Sejahtera seharga Rp 2.500
-  // - WhatsApp Gerai: 088971947908
+  // - Cireng Kuah Keju Spesial Rp 10.000
+  // - Es Teh Sejahtera Rp 2.500
+  // - Es Jeruk Peras Rp 5.000
   const initialMenus = [
     {
       name: 'Cireng Isi Ayam Suwir Pedas Mercon',
@@ -130,25 +129,27 @@ const seedDatabase = async () => {
     }
   ];
 
-  // Selalu perbarui jika ada menu lama atau jumlah belum 13
-  const oldMenu = await dbGet("SELECT id FROM menus WHERE name LIKE '%Rujak%' OR name LIKE '%Crispy%' OR name LIKE '%Es Teh Manis Jumbo%'");
+  // Pastikan menu selalu ada tanpa menghapus data pesanan pembeli
   const countMenu = await dbGet('SELECT COUNT(*) as count FROM menus');
-
-  if (oldMenu || countMenu.count < 13) {
-    console.log('Memperbarui katalog menu resmi Cireng 45...');
-    await dbRun('PRAGMA foreign_keys = OFF');
-    await dbRun('DELETE FROM order_items');
-    await dbRun('DELETE FROM orders');
-    await dbRun('DELETE FROM menus');
-    await dbRun('PRAGMA foreign_keys = ON');
-
+  if (countMenu.count === 0) {
     for (const menu of initialMenus) {
       await dbRun(
         `INSERT INTO menus (name, category, description, price, image_path, is_available) VALUES (?, ?, ?, ?, ?, ?)`,
         [menu.name, menu.category, menu.description, menu.price, menu.image_path, menu.is_available]
       );
     }
-    console.log(`Berhasil menyinkronkan ${initialMenus.length} varian menu resmi Cireng 45.`);
+    console.log(`Berhasil menambahkan ${initialMenus.length} menu resmi Cireng 45.`);
+  } else {
+    // Sinkronisasi update nama/harga menu jika ada perbedaan
+    for (const menu of initialMenus) {
+      const existing = await dbGet('SELECT id FROM menus WHERE name = ?', [menu.name]);
+      if (!existing) {
+        await dbRun(
+          `INSERT INTO menus (name, category, description, price, image_path, is_available) VALUES (?, ?, ?, ?, ?, ?)`,
+          [menu.name, menu.category, menu.description, menu.price, menu.image_path, menu.is_available]
+        );
+      }
+    }
   }
 };
 
