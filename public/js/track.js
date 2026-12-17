@@ -121,6 +121,17 @@ function renderOrderDetails(order) {
     document.getElementById('dispNotesRow').classList.add('hidden');
   }
 
+  // Metode Pembayaran
+  const methodMap = {
+    qris: 'QRIS Gerai',
+    transfer: 'Transfer (TF)',
+    cod: 'COD (Bayar di Gerai)'
+  };
+  const methodEl = document.getElementById('dispPaymentMethod');
+  if (methodEl) {
+    methodEl.innerText = methodMap[order.payment_method] || 'QRIS Gerai';
+  }
+
   // Status Pembayaran Badge
   const payBadge = document.getElementById('dispPaymentStatus');
   if (order.payment_status === 'verified') {
@@ -128,7 +139,10 @@ function renderOrderDetails(order) {
     payBadge.innerText = 'Lunas Terverifikasi';
   } else if (order.payment_status === 'rejected') {
     payBadge.className = 'font-black text-xs px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-300';
-    payBadge.innerText = 'Bukti Ditolak';
+    payBadge.innerText = 'Ditolak / Dibatalkan';
+  } else if (order.payment_method === 'cod' || order.payment_status === 'unpaid') {
+    payBadge.className = 'font-black text-xs px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-300';
+    payBadge.innerText = 'Bayar Tunai saat Ambil';
   } else {
     payBadge.className = 'font-black text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300';
     payBadge.innerText = 'Menunggu Dicek Kasir';
@@ -149,10 +163,10 @@ function renderOrderDetails(order) {
   }
 
   // Render Status Banner & Stepper Progres
-  updateTimelineUI(order.order_status, order.cancel_reason);
+  updateTimelineUI(order.order_status, order.cancel_reason, order.payment_method);
 }
 
-function updateTimelineUI(status, cancelReason) {
+function updateTimelineUI(status, cancelReason, paymentMethod = 'qris') {
   const banner = document.getElementById('statusBanner');
   const steps = ['pending', 'accepted', 'cooking', 'ready', 'completed'];
   const currentIndex = steps.indexOf(status);
@@ -173,11 +187,14 @@ function updateTimelineUI(status, cancelReason) {
   }
 
   if (status === 'pending') {
+    const pendingDesc = paymentMethod === 'cod'
+      ? 'Pesanan COD kamu sudah masuk! Teh Awul &amp; Teh Egi segera menerima antreanmu.'
+      : 'Teh Awul &amp; Teh Egi sedang memeriksa bukti pembayaran kamu.';
     banner.className = 'p-5 rounded-3xl shadow-md text-center bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white';
     banner.innerHTML = `
       <i class="fa-solid fa-hourglass-half text-3xl mb-1.5 animate-spin"></i>
-      <h3 class="font-black text-base">Menunggu Verifikasi Kasir</h3>
-      <p class="text-xs text-amber-100 mt-1 font-medium">Teh Awul &amp; Teh Egi sedang memeriksa bukti pembayaran QRIS kamu.</p>
+      <h3 class="font-black text-base">Menunggu Konfirmasi Kasir</h3>
+      <p class="text-xs text-amber-100 mt-1 font-medium">${pendingDesc}</p>
     `;
   } else if (status === 'accepted') {
     banner.className = 'p-5 rounded-3xl shadow-md text-center bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white';

@@ -249,8 +249,30 @@ const runAllTests = async () => {
     assert(trackedCancelled.body.data.order_status === 'cancelled', 'Status pelacakan berubah jadi cancelled');
     assert(trackedCancelled.body.data.cancel_reason === 'Stok jando habis terpesan di jam sibuk.', 'Alasan pembatalan tersimpan dan tampil ke pembeli');
 
-    // 10. Pengujian Rekapitulasi Penjualan Harian (FR-10)
-    console.log('\n[TEST GROUP 10] Rekapitulasi Penjualan Harian (Omset & Best Seller)');
+    // 10. Pengujian Metode Pembayaran COD & Transfer (TF)
+    console.log('\n[TEST GROUP 10] Metode Pembayaran (COD, Transfer, QRIS)');
+    const codOrderRes = await request('POST', '/api/orders', {
+      customer_name: 'Pelanggan COD',
+      customer_phone: '088971947908',
+      payment_method: 'cod',
+      cart_data: JSON.stringify([{ menu_id: ayamPedas.id, quantity: 3 }])
+    });
+    assert(codOrderRes.status === 201, 'Pesanan COD berhasil dibuat (201)');
+    assert(codOrderRes.body.payment_method === 'cod', 'Metode pembayaran tersimpan sebagai cod');
+    assert(codOrderRes.body.payment_status === 'unpaid', 'Status pembayaran awal COD adalah unpaid (bayar di gerai)');
+
+    const tfOrderRes = await request('POST', '/api/orders', {
+      customer_name: 'Pelanggan Transfer',
+      customer_phone: '088971947908',
+      payment_method: 'transfer',
+      cart_data: JSON.stringify([{ menu_id: keju.id, quantity: 2 }])
+    });
+    assert(tfOrderRes.status === 201, 'Pesanan Transfer (TF) berhasil dibuat (201)');
+    assert(tfOrderRes.body.payment_method === 'transfer', 'Metode pembayaran tersimpan sebagai transfer');
+    assert(tfOrderRes.body.payment_status === 'pending_verification', 'Status pembayaran awal Transfer adalah pending_verification');
+
+    // 11. Pengujian Rekapitulasi Penjualan Harian (FR-10)
+    console.log('\n[TEST GROUP 11] Rekapitulasi Penjualan Harian (Omset & Best Seller)');
     const recapRes = await request('GET', '/api/admin/recap');
     assert(recapRes.status === 200, 'Endpoint rekapitulasi 200');
     assert(recapRes.body.data.completed_count >= 1, 'Menghitung transaksi selesai hari ini');

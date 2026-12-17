@@ -35,7 +35,13 @@ const generateOrderCode = async () => {
 router.post('/', uploadProof.single('payment_proof'), async (req, res) => {
   const conn = await pool.getConnection();
   try {
-    const { customer_name, customer_phone, notes, cart_data } = req.body;
+    const { customer_name, customer_phone, notes, cart_data, payment_method } = req.body;
+
+    const allowedMethods = ['qris', 'transfer', 'cod'];
+    const selectedMethod = payment_method ? String(payment_method).toLowerCase().trim() : 'qris';
+    if (!allowedMethods.includes(selectedMethod)) {
+      return res.status(400).json({ success: false, message: 'Metode pembayaran tidak valid. Pilih QRIS, Transfer, atau COD.' });
+    }
 
     if (!customer_name || !customer_name.trim()) {
       return res.status(400).json({ success: false, message: 'Nama pemesan wajib diisi.' });
@@ -94,22 +100,25 @@ router.post('/', uploadProof.single('payment_proof'), async (req, res) => {
     }
 
     const orderCode = await generateOrderCode();
-    const paymentProofPath = req.file ? `/uploads/proofs/${req.file.filename}` : null;
+    const paymentProofPath = selectedMethod !== 'cod' && req.file ? `/uploads/proofs/${req.file.filename}` : null;
+    const initialPaymentStatus = selectedMethod === 'cod' ? 'unpaid' : 'pending_verification';
 
     // Transaksi ACID MySQL
     await conn.beginTransaction();
 
     const [orderResult] = await conn.execute(
       `INSERT INTO orders (
-        order_code, customer_name, customer_phone, total_amount, payment_proof, 
+        order_code, customer_name, customer_phone, total_amount, payment_method, payment_proof, 
         payment_status, order_status, notes
-      ) VALUES (?, ?, ?, ?, ?, 'pending_verification', 'pending', ?)`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?)`,
       [
         orderCode,
         customer_name.trim(),
         customer_phone.trim(),
         calculatedTotal,
+        selectedMethod,
         paymentProofPath,
+        initialPaymentStatus,
         notes ? notes.trim() : null
       ]
     );
@@ -125,12 +134,14 @@ router.post('/', uploadProof.single('payment_proof'), async (req, res) => {
     }
 
     await conn.commit();
-    console.log(`Pesanan baru berhasil disimpan di MySQL: ${orderCode} (Rp ${calculatedTotal})`);
+    console.log(`Pesanan baru berhasil disimpan di MySQL: ${orderCode} (${selectedMethod.toUpperCase()} - Rp ${calculatedTotal})`);
 
     return res.status(201).json({
       success: true,
       message: 'Pesanan berhasil dikirim dan tersimpan di database Cireng 45.',
       order_code: orderCode,
+      payment_method: selectedMethod,
+      payment_status: initialPaymentStatus,
       total_amount: calculatedTotal
     });
   } catch (error) {

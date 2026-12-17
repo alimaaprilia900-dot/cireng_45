@@ -1,4 +1,4 @@
-const { dbExec } = require('../config/database');
+const { dbExec, dbAll } = require('../config/database');
 
 const initSchema = async () => {
   const schemaSql = `
@@ -33,6 +33,7 @@ const initSchema = async () => {
       customer_name VARCHAR(255) NOT NULL,
       customer_phone VARCHAR(50) NOT NULL,
       total_amount INT NOT NULL,
+      payment_method VARCHAR(30) DEFAULT 'qris',
       payment_proof VARCHAR(255),
       payment_status VARCHAR(50) DEFAULT 'pending_verification',
       order_status VARCHAR(50) DEFAULT 'pending',
@@ -61,6 +62,14 @@ const initSchema = async () => {
   `;
 
   await dbExec(schemaSql);
+
+  // Migrasi aman jika tabel orders sudah ada sebelum kolom payment_method ditambahkan
+  const cols = await dbAll("SHOW COLUMNS FROM orders LIKE 'payment_method'");
+  if (cols.length === 0) {
+    await dbExec("ALTER TABLE orders ADD COLUMN payment_method VARCHAR(30) DEFAULT 'qris' AFTER total_amount");
+    console.log('Migrasi MySQL: Kolom payment_method ditambahkan ke tabel orders.');
+  }
+
   console.log('Skema database MySQL berhasil diinisialisasi.');
 };
 

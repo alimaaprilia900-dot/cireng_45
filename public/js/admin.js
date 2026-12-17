@@ -185,12 +185,21 @@ function renderAdminOrders() {
       actionButtons = `<p class="text-[11px] text-red-600 italic">Alasan: "${order.cancel_reason || 'Dibatalkan'}"</p>`;
     }
 
-    // Payment proof button
-    const proofButton = order.payment_proof ? `
-      <button onclick="openProofModal('${order.payment_proof}')" class="text-[11px] font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-lg flex items-center transition">
-        <i class="fa-solid fa-receipt mr-1"></i> Bukti QRIS
-      </button>
-    ` : `<span class="text-[11px] text-slate-400">Tanpa Bukti</span>`;
+    // Payment method & proof badge
+    let methodBadge = '<span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-100 text-[#1E5631]">QRIS</span>';
+    if (order.payment_method === 'transfer') {
+      methodBadge = '<span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800">TRANSFER</span>';
+    } else if (order.payment_method === 'cod') {
+      methodBadge = '<span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300">💵 COD (BAYAR DI GERAI)</span>';
+    }
+
+    const proofButton = order.payment_method === 'cod'
+      ? `<span class="text-[11px] font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">${order.payment_status === 'verified' ? '✅ Lunas Tunai' : 'Bayar saat Ambil'}</span>`
+      : order.payment_proof ? `
+        <button onclick="openProofModal('${order.payment_proof}')" class="text-[11px] font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-lg flex items-center transition">
+          <i class="fa-solid fa-receipt mr-1"></i> Bukti Bayar
+        </button>
+      ` : `<span class="text-[11px] text-slate-400">Tanpa Bukti</span>`;
 
     // WhatsApp clean link
     const cleanPhone = order.customer_phone.replace(/^0/, '62').replace(/[^0-9]/g, '');
@@ -235,10 +244,13 @@ function renderAdminOrders() {
             `).join('')}
           </div>
 
-          <!-- Total Nominal & Bukti QRIS -->
+          <!-- Total Nominal & Metode Bayar -->
           <div class="flex items-center justify-between pt-1 pb-3">
             <div>
-              <p class="text-[10px] text-slate-400 uppercase font-bold">Total Pembayaran</p>
+              <div class="flex items-center space-x-1.5 mb-0.5">
+                <p class="text-[10px] text-slate-400 uppercase font-bold">Total</p>
+                ${methodBadge}
+              </div>
               <p class="text-base font-black text-[#2D6A3E] leading-tight">${formatRupiah(order.total_amount)}</p>
             </div>
             <div>${proofButton}</div>

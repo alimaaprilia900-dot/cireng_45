@@ -2,6 +2,7 @@
 let allMenus = [];
 let currentCategory = 'Semua';
 let searchKeyword = '';
+let selectedPaymentMethod = 'qris';
 let cart = {}; // { [menuId]: { menu, quantity, notes } }
 
 const formatRupiah = (number) => {
@@ -283,9 +284,44 @@ function openCheckoutModal() {
   `).join('');
 
   document.getElementById('qrisTotalDisplay').innerText = formatRupiah(totalPrice);
+  const tfTotalEl = document.getElementById('tfTotalDisplay');
+  const codTotalEl = document.getElementById('codTotalDisplay');
+  if (tfTotalEl) tfTotalEl.innerText = formatRupiah(totalPrice);
+  if (codTotalEl) codTotalEl.innerText = formatRupiah(totalPrice);
   document.getElementById('modalFooterTotal').innerText = formatRupiah(totalPrice);
 
+  selectPaymentMethod(selectedPaymentMethod);
   modal.classList.remove('hidden');
+}
+
+function selectPaymentMethod(method) {
+  selectedPaymentMethod = method;
+  const methods = ['qris', 'transfer', 'cod'];
+  methods.forEach(m => {
+    const btn = document.getElementById(`pay-btn-${m}`);
+    if (!btn) return;
+    const icon = btn.querySelector('i');
+    const subtext = btn.querySelectorAll('span')[1];
+    if (m === method) {
+      btn.className = 'pay-method-btn p-2.5 rounded-xl border-2 border-[#2D6A3E] bg-[#2D6A3E] text-white text-center transition shadow-sm';
+      if (icon) icon.className = icon.className.replace('text-[#2D6A3E]', 'text-yellow-300');
+      if (subtext) subtext.className = 'text-[9px] text-lime-100 block';
+    } else {
+      btn.className = 'pay-method-btn p-2.5 rounded-xl border-2 border-emerald-200 bg-white text-slate-700 hover:bg-emerald-50 text-center transition';
+      if (icon) icon.className = icon.className.replace('text-yellow-300', 'text-[#2D6A3E]');
+      if (subtext) subtext.className = 'text-[9px] text-slate-400 block';
+    }
+  });
+
+  document.getElementById('payPanelQris').classList.toggle('hidden', method !== 'qris');
+  document.getElementById('payPanelTransfer').classList.toggle('hidden', method !== 'transfer');
+  document.getElementById('payPanelCod').classList.toggle('hidden', method !== 'cod');
+  document.getElementById('proofUploadSection').classList.toggle('hidden', method === 'cod');
+
+  const proofLabel = document.getElementById('proofUploadLabel');
+  if (proofLabel) {
+    proofLabel.innerText = method === 'transfer' ? 'Unggah Bukti Transfer (TF)' : 'Unggah Bukti Pembayaran QRIS';
+  }
 }
 
 function closeCheckoutModal() {
@@ -360,9 +396,10 @@ async function submitOrder() {
   formData.append('customer_name', custName);
   formData.append('customer_phone', custPhone);
   formData.append('notes', custNotes);
+  formData.append('payment_method', selectedPaymentMethod);
   formData.append('cart_data', JSON.stringify(cartPayload));
 
-  if (proofFile) {
+  if (selectedPaymentMethod !== 'cod' && proofFile) {
     formData.append('payment_proof', proofFile);
   }
 

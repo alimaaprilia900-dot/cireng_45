@@ -83,6 +83,8 @@ router.patch('/orders/:id/status', async (req, res) => {
     let paymentStatusUpdate = order.payment_status;
     if (order_status === 'accepted' && order.payment_status === 'pending_verification') {
       paymentStatusUpdate = 'verified';
+    } else if (order_status === 'completed' && order.payment_method === 'cod') {
+      paymentStatusUpdate = 'verified';
     }
 
     await dbRun(
