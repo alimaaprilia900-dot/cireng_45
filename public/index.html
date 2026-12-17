@@ -24,20 +24,21 @@
     .bg-mesh {
       background-color: #FFFDF7;
       background-image: 
-        radial-gradient(at 10% 20%, rgba(251, 146, 60, 0.25) 0px, transparent 50%),
-        radial-gradient(at 90% 10%, rgba(245, 158, 11, 0.3) 0px, transparent 50%),
-        radial-gradient(at 50% 80%, rgba(234, 88, 12, 0.15) 0px, transparent 50%),
-        radial-gradient(at 80% 90%, rgba(254, 243, 199, 0.5) 0px, transparent 50%);
+        linear-gradient(rgba(255, 251, 242, 0.72), rgba(255, 244, 224, 0.78)),
+        url('/images/bg-gerai.jpg');
+      background-size: cover;
+      background-position: center;
       background-attachment: fixed;
     }
     .glow-orange {
       box-shadow: 0 10px 30px -5px rgba(234, 88, 12, 0.35);
     }
     .card-glass {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.80);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(254, 215, 170, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
     }
   </style>
 </head>
@@ -98,7 +99,7 @@
 
   <!-- Hero Section yang Ramah, Menggugah Selera & Khas UMKM -->
   <section class="max-w-4xl mx-auto px-4 pt-4">
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-orange-600 via-amber-600 to-amber-500 text-white p-5 sm:p-7 shadow-xl glow-orange">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-orange-600/90 via-amber-600/90 to-amber-500/90 backdrop-blur-md text-white p-5 sm:p-7 shadow-xl glow-orange border border-white/30">
       <div class="relative z-10 max-w-xl">
         <div class="inline-flex items-center bg-black/20 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-extrabold mb-2.5 text-amber-200 border border-white/20">
           <i class="fa-solid fa-fire text-yellow-300 mr-1.5 animate-pulse"></i> Digoreng Dadakan Pas Kamu Pesen!
@@ -131,10 +132,10 @@
   </section>
 
   <!-- Pencarian & Kategori Menu -->
-  <section class="max-w-4xl mx-auto px-4 pt-4 sticky top-[60px] z-20 bg-[#FFFDF7]/90 backdrop-blur-md pb-2 space-y-2">
+  <section class="max-w-4xl mx-auto px-4 pt-3 sticky top-[60px] z-20 bg-white/55 backdrop-blur-md pb-2 space-y-2 rounded-b-3xl border-b border-white/50 shadow-xs">
     <div class="relative">
       <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
-      <input type="text" id="menuSearchInput" oninput="handleSearchMenu(this.value)" placeholder="Cari varian cireng atau minuman Teh Sejahtera (cth: jando, beef, thai tea, jasmine)..." class="w-full pl-9 pr-4 py-2.5 text-xs bg-white/95 border border-orange-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-orange-500 font-semibold shadow-xs">
+      <input type="text" id="menuSearchInput" oninput="handleSearchMenu(this.value)" placeholder="Cari varian cireng atau minuman Teh Sejahtera (cth: jando, beef, thai tea, jasmine)..." class="w-full pl-9 pr-4 py-2.5 text-xs bg-white/85 border border-orange-200/80 rounded-2xl focus:outline-none focus:ring-2 focus:ring-orange-500 font-semibold shadow-xs">
     </div>
     <div class="flex space-x-2 overflow-x-auto hide-scrollbar py-1" id="categoryTabs">
       <button onclick="filterCategory('Semua')" class="cat-pill active px-4 py-2 rounded-2xl text-xs font-black whitespace-nowrap transition shadow-sm bg-orange-600 text-white border border-orange-600">

@@ -17,16 +17,18 @@
     .bg-mesh {
       background-color: #FFFDF7;
       background-image: 
-        radial-gradient(at 10% 20%, rgba(251, 146, 60, 0.25) 0px, transparent 50%),
-        radial-gradient(at 90% 10%, rgba(245, 158, 11, 0.3) 0px, transparent 50%),
-        radial-gradient(at 50% 80%, rgba(234, 88, 12, 0.15) 0px, transparent 50%);
+        linear-gradient(rgba(255, 251, 242, 0.72), rgba(255, 244, 224, 0.78)),
+        url('/images/bg-gerai.jpg');
+      background-size: cover;
+      background-position: center;
       background-attachment: fixed;
     }
     .card-glass {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(254, 215, 170, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
     }
     @keyframes pulse-sizzle {
       0% { transform: scale(0.98); opacity: 0.9; }
