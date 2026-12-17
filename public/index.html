@@ -22,57 +22,57 @@
       scrollbar-width: none;
     }
     .bg-mesh {
-      background-color: #FFFDF7;
+      background-color: #F2FAF3;
       background-image: 
-        linear-gradient(rgba(255, 251, 242, 0.72), rgba(255, 244, 224, 0.78)),
+        linear-gradient(rgba(240, 250, 241, 0.72), rgba(226, 245, 229, 0.78)),
         url('/images/bg-gerai.jpg');
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
     }
-    .glow-orange {
-      box-shadow: 0 10px 30px -5px rgba(234, 88, 12, 0.35);
+    .glow-green {
+      box-shadow: 0 10px 30px -5px rgba(45, 106, 62, 0.40);
     }
     .card-glass {
       background: rgba(255, 255, 255, 0.80);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(209, 238, 214, 0.85);
+      box-shadow: 0 4px 20px rgba(20, 60, 30, 0.06);
     }
   </style>
 </head>
 <body class="bg-mesh text-slate-800 min-h-screen pb-32">
 
-  <!-- Header Gerai Cireng 45 -->
-  <header class="bg-gradient-to-r from-orange-700 via-amber-600 to-orange-600 text-white shadow-lg sticky top-0 z-30 border-b border-amber-300/30">
+  <!-- Header Gerai Cireng 45 & Teh Sejahtera -->
+  <header class="bg-gradient-to-r from-[#1E5631] via-[#2D6A3E] to-[#4E9F3D] text-white shadow-lg sticky top-0 z-30 border-b border-lime-300/30">
     <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center space-x-3">
         <!-- Logo Emblem -->
-        <div class="w-11 h-11 bg-gradient-to-br from-amber-300 to-orange-500 rounded-2xl flex items-center justify-center font-black text-orange-950 text-xl shadow-md border-2 border-white/60">
+        <div class="w-11 h-11 bg-gradient-to-br from-yellow-300 to-lime-400 rounded-2xl flex items-center justify-center font-black text-[#1E5631] text-xl shadow-md border-2 border-white/70">
           45
         </div>
         <div>
           <div class="flex items-center space-x-2">
             <h1 class="font-black text-lg sm:text-xl tracking-tight leading-none text-white drop-shadow-sm">CIRENG 45</h1>
-            <span class="bg-amber-400 text-amber-950 text-[10px] font-black px-2 py-0.5 rounded-full uppercase shadow-xs">Watubelah</span>
+            <span class="bg-yellow-300 text-[#1E5631] text-[10px] font-black px-2 py-0.5 rounded-full uppercase shadow-xs">Watubelah</span>
           </div>
-          <p class="text-[11px] text-amber-100 flex items-center mt-0.5">
-            <i class="fa-solid fa-location-dot mr-1 text-amber-200"></i> Jl. Fatahillah (Depan Kampus UMC)
+          <p class="text-[11px] text-lime-100 flex items-center mt-0.5">
+            <i class="fa-solid fa-location-dot mr-1 text-yellow-300"></i> Jl. Fatahillah (Depan Kampus UMC)
           </p>
         </div>
       </div>
 
       <div class="flex items-center space-x-2">
-        <a href="https://wa.me/6288971947908" target="_blank" class="bg-emerald-500/90 hover:bg-emerald-500 active:scale-95 text-white text-xs font-bold px-3 py-2 rounded-xl backdrop-blur-md transition flex items-center shadow-md">
-          <i class="fa-brands fa-whatsapp text-sm sm:mr-1.5"></i>
+        <a href="https://wa.me/6288971947908" target="_blank" class="bg-[#1B4332]/70 hover:bg-[#1B4332] active:scale-95 text-white text-xs font-bold px-3 py-2 rounded-xl backdrop-blur-md transition flex items-center shadow-md border border-lime-300/30">
+          <i class="fa-brands fa-whatsapp text-sm text-lime-300 sm:mr-1.5"></i>
           <span class="hidden sm:inline">0889-7194-7908</span>
         </a>
         <a href="/track" title="Lacak Pesanan" class="bg-white/20 hover:bg-white/30 active:scale-95 text-white text-xs font-bold px-3 py-2 rounded-xl backdrop-blur-md transition flex items-center shadow-sm">
           <i class="fa-solid fa-clock-rotate-left sm:mr-1.5"></i>
           <span class="hidden sm:inline">Cek Status</span>
         </a>
-        <a href="/login" title="Masuk Penjual / Kasir" class="bg-black/20 hover:bg-black/40 text-amber-200 text-xs p-2 rounded-xl transition">
+        <a href="/login" title="Masuk Penjual / Kasir" class="bg-black/25 hover:bg-black/40 text-yellow-200 text-xs p-2 rounded-xl transition">
           <i class="fa-solid fa-user-shield"></i>
         </a>
       </div>
@@ -81,34 +81,34 @@
 
   <!-- Banner Pesanan Aktif Pelanggan (Muncul Otomatis Jika Pernah Pesan) -->
   <div id="activeOrderNotice" class="max-w-4xl mx-auto px-4 pt-3 hidden">
-    <div class="bg-gradient-to-r from-orange-600 via-amber-600 to-orange-500 text-white p-3.5 rounded-2xl shadow-md flex items-center justify-between border border-amber-300/40">
+    <div class="bg-gradient-to-r from-[#245934] via-[#2D6A3E] to-[#4E9F3D] text-white p-3.5 rounded-2xl shadow-md flex items-center justify-between border border-lime-300/40">
       <div class="flex items-center space-x-3">
         <div class="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center text-lg animate-bounce">
           🥟
         </div>
         <div>
           <p class="text-xs font-black">Pesanan Kamu Lagi Diproses!</p>
-          <p class="text-[11px] text-amber-100">Kode: <strong id="noticeOrderCode" class="font-mono text-white underline">CRG-...</strong></p>
+          <p class="text-[11px] text-lime-100">Kode: <strong id="noticeOrderCode" class="font-mono text-yellow-300 underline">CRG-...</strong></p>
         </div>
       </div>
-      <a id="noticeTrackLink" href="/track" class="bg-white text-orange-700 hover:bg-amber-50 active:scale-95 text-xs font-black px-3.5 py-1.5 rounded-xl shadow transition">
+      <a id="noticeTrackLink" href="/track" class="bg-yellow-300 text-[#1E5631] hover:bg-yellow-200 active:scale-95 text-xs font-black px-3.5 py-1.5 rounded-xl shadow transition">
         Pantau Sekarang &rarr;
       </a>
     </div>
   </div>
 
-  <!-- Hero Section yang Ramah, Menggugah Selera & Khas UMKM -->
+  <!-- Hero Section yang Ramah & Khas Gerai Cireng 45 + Teh Sejahtera -->
   <section class="max-w-4xl mx-auto px-4 pt-4">
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-orange-600/90 via-amber-600/90 to-amber-500/90 backdrop-blur-md text-white p-5 sm:p-7 shadow-xl glow-orange border border-white/30">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#1E5631]/90 via-[#2D6A3E]/90 to-[#4E9F3D]/90 backdrop-blur-md text-white p-5 sm:p-7 shadow-xl glow-green border border-lime-200/30">
       <div class="relative z-10 max-w-xl">
-        <div class="inline-flex items-center bg-black/20 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-extrabold mb-2.5 text-amber-200 border border-white/20">
-          <i class="fa-solid fa-fire text-yellow-300 mr-1.5 animate-pulse"></i> Digoreng Dadakan Pas Kamu Pesen!
+        <div class="inline-flex items-center bg-black/25 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-extrabold mb-2.5 text-yellow-200 border border-white/20">
+          <i class="fa-solid fa-fire text-yellow-300 mr-1.5 animate-pulse"></i> Cireng 45 Prasmanan × Teh Sejahtera
         </div>
         <h2 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight mb-2">
           Kriuk di Luar, Kenyal Meleleh di Dalem! 🔥
         </h2>
-        <p class="text-xs sm:text-sm text-amber-100 leading-relaxed mb-4 font-medium">
-          Gak perlu lagi panas-panasan desek-desekan di depan gerai. Pesan varian favoritmu dari HP, kami gorengkan langsung anget-anget. Pas kamu dateng, cireng udah siap diambil!
+        <p class="text-xs sm:text-sm text-lime-50 leading-relaxed mb-4 font-medium">
+          Gak perlu lagi panas-panasan desek-desekan di depan gerai. Pesan varian favoritmu dari HP, kami gorengkan langsung anget-anget. Pas kamu dateng, cireng &amp; es teh udah siap diambil!
         </p>
 
         <!-- Informasi Harga & Free Topping -->
@@ -126,37 +126,37 @@
       </div>
 
       <!-- Aksen Cahaya Lingkaran -->
-      <div class="absolute -right-8 -bottom-8 w-44 h-44 bg-yellow-400/20 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute top-0 right-10 w-32 h-32 bg-orange-400/30 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="absolute -right-8 -bottom-8 w-44 h-44 bg-lime-300/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute top-0 right-10 w-32 h-32 bg-yellow-300/20 rounded-full blur-2xl pointer-events-none"></div>
     </div>
   </section>
 
   <!-- Pencarian & Kategori Menu -->
-  <section class="max-w-4xl mx-auto px-4 pt-3 sticky top-[60px] z-20 bg-white/55 backdrop-blur-md pb-2 space-y-2 rounded-b-3xl border-b border-white/50 shadow-xs">
+  <section class="max-w-4xl mx-auto px-4 pt-3 sticky top-[60px] z-20 bg-white/60 backdrop-blur-md pb-2 space-y-2 rounded-b-3xl border-b border-emerald-100/70 shadow-xs">
     <div class="relative">
-      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
-      <input type="text" id="menuSearchInput" oninput="handleSearchMenu(this.value)" placeholder="Cari varian cireng atau minuman Teh Sejahtera (cth: jando, beef, thai tea, jasmine)..." class="w-full pl-9 pr-4 py-2.5 text-xs bg-white/85 border border-orange-200/80 rounded-2xl focus:outline-none focus:ring-2 focus:ring-orange-500 font-semibold shadow-xs">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-emerald-700/60 text-xs"></i>
+      <input type="text" id="menuSearchInput" oninput="handleSearchMenu(this.value)" placeholder="Cari varian cireng atau minuman Teh Sejahtera (cth: jando, beef, thai tea, jasmine)..." class="w-full pl-9 pr-4 py-2.5 text-xs bg-white/85 border border-emerald-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#2D6A3E] font-semibold shadow-xs">
     </div>
     <div class="flex space-x-2 overflow-x-auto hide-scrollbar py-1" id="categoryTabs">
-      <button onclick="filterCategory('Semua')" class="cat-pill active px-4 py-2 rounded-2xl text-xs font-black whitespace-nowrap transition shadow-sm bg-orange-600 text-white border border-orange-600">
+      <button onclick="filterCategory('Semua')" class="cat-pill active px-4 py-2 rounded-2xl text-xs font-black whitespace-nowrap transition shadow-sm bg-[#2D6A3E] text-white border border-[#2D6A3E]">
         ✨ Semua Menu
       </button>
-      <button onclick="filterCategory('Cireng Isi')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-orange-50 border border-orange-200">
+      <button onclick="filterCategory('Cireng Isi')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-emerald-50 border border-emerald-200">
         🥟 Cireng Prasmanan (2rb-3rb)
       </button>
-      <button onclick="filterCategory('Cireng Kuah')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-orange-50 border border-orange-200">
+      <button onclick="filterCategory('Cireng Kuah')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-emerald-50 border border-emerald-200">
         🧀 Cireng Kuah Keju
       </button>
-      <button onclick="filterCategory('Tea Series')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-orange-50 border border-orange-200">
+      <button onclick="filterCategory('Tea Series')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-emerald-50 border border-emerald-200">
         🍃 Tea Series (Start 2,5rb)
       </button>
-      <button onclick="filterCategory('Milky Series')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-orange-50 border border-orange-200">
+      <button onclick="filterCategory('Milky Series')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-emerald-50 border border-emerald-200">
         🥛 Milky Series
       </button>
-      <button onclick="filterCategory('Thai Tea Series')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-orange-50 border border-orange-200">
+      <button onclick="filterCategory('Thai Tea Series')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-emerald-50 border border-emerald-200">
         🧋 Thai Tea Series
       </button>
-      <button onclick="filterCategory('Special Series')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-orange-50 border border-orange-200">
+      <button onclick="filterCategory('Special Series')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-emerald-50 border border-emerald-200">
         ☕ Special Series
       </button>
     </div>
@@ -165,8 +165,8 @@
   <!-- Kontainer Menu Jajanan -->
   <main class="max-w-4xl mx-auto px-4 pt-2">
     <!-- State Loading -->
-    <div id="loadingMenu" class="py-16 text-center text-slate-500">
-      <i class="fa-solid fa-spinner fa-spin text-3xl text-orange-500 mb-3"></i>
+    <div id="loadingMenu" class="py-16 text-center text-slate-600">
+      <i class="fa-solid fa-spinner fa-spin text-3xl text-[#2D6A3E] mb-3"></i>
       <p class="text-xs font-bold">Menyiapkan wajan dan varian Cireng 45...</p>
     </div>
 
@@ -178,23 +178,23 @@
 
   <!-- Floating Cart Bar (Bilah Keranjang Melayang) -->
   <aside id="floatingCart" class="fixed bottom-0 left-0 right-0 z-40 p-4 transition-transform duration-300 translate-y-full">
-    <div class="max-w-md mx-auto bg-slate-900/95 backdrop-blur-xl text-white rounded-3xl p-3.5 shadow-2xl flex items-center justify-between border border-orange-500/30">
+    <div class="max-w-md mx-auto bg-[#163822]/95 backdrop-blur-xl text-white rounded-3xl p-3.5 shadow-2xl flex items-center justify-between border border-lime-400/30">
       <div class="flex items-center space-x-3 pl-1">
         <div class="relative">
-          <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-amber-500 rounded-2xl flex items-center justify-center text-xl text-white font-black shadow-md">
+          <div class="w-12 h-12 bg-gradient-to-br from-[#4E9F3D] to-[#2D6A3E] rounded-2xl flex items-center justify-center text-xl text-white font-black shadow-md border border-lime-300/40">
             <i class="fa-solid fa-bag-shopping"></i>
           </div>
-          <span id="cartTotalQty" class="absolute -top-2 -right-2 bg-red-600 text-white text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-slate-900 shadow">
+          <span id="cartTotalQty" class="absolute -top-2 -right-2 bg-yellow-400 text-[#1E5631] text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-[#163822] shadow">
             0
           </span>
         </div>
         <div>
-          <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Total Jajanan</p>
-          <p id="cartTotalPrice" class="text-base font-black text-amber-400 leading-tight">Rp 0</p>
+          <p class="text-[10px] text-lime-200 font-bold uppercase tracking-wider">Total Jajanan</p>
+          <p id="cartTotalPrice" class="text-base font-black text-yellow-300 leading-tight">Rp 0</p>
         </div>
       </div>
-      <button onclick="openCheckoutModal()" class="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 active:scale-95 text-white font-black text-xs px-5 py-3 rounded-2xl transition shadow-lg flex items-center">
-        Pesan Sekarang <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+      <button onclick="openCheckoutModal()" class="bg-gradient-to-r from-[#4E9F3D] to-[#2D6A3E] hover:from-[#3D8B2E] hover:to-[#235732] active:scale-95 text-white font-black text-xs px-5 py-3 rounded-2xl transition shadow-lg flex items-center border border-lime-300/30">
+        Pesan Sekarang <i class="fa-solid fa-arrow-right ml-2 text-xs text-yellow-300"></i>
       </button>
     </div>
   </aside>
@@ -203,7 +203,7 @@
   <div id="checkoutModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex justify-center items-end sm:items-center hidden transition-opacity">
     <div class="bg-white w-full max-w-lg max-h-[92vh] sm:max-h-[88vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
       <!-- Modal Header -->
-      <div class="px-5 py-4 bg-gradient-to-r from-orange-50 to-amber-50 border-b border-orange-100 flex items-center justify-between">
+      <div class="px-5 py-4 bg-gradient-to-r from-emerald-50 to-lime-50 border-b border-emerald-100 flex items-center justify-between">
         <div>
           <h3 class="font-black text-base text-slate-900">Konfirmasi Pesanan Cireng</h3>
           <p class="text-xs text-slate-500">UMKM Cireng 45 Watubelah • WA: 0889-7194-7908</p>
@@ -218,9 +218,9 @@
         <!-- Rincian Pesanan -->
         <div>
           <h4 class="text-xs font-black text-slate-500 uppercase tracking-wider mb-2 flex items-center">
-            <i class="fa-solid fa-receipt mr-1.5 text-orange-600"></i> Item Yang Kamu Pilih
+            <i class="fa-solid fa-receipt mr-1.5 text-[#2D6A3E]"></i> Item Yang Kamu Pilih
           </h4>
-          <div id="checkoutItemList" class="space-y-2 border border-orange-100 rounded-2xl p-2.5 bg-orange-50/40">
+          <div id="checkoutItemList" class="space-y-2 border border-emerald-100 rounded-2xl p-2.5 bg-emerald-50/40">
             <!-- Dynamic cart items -->
           </div>
         </div>
@@ -228,35 +228,35 @@
         <!-- Form Identitas Pelanggan (Minimalis) -->
         <div class="space-y-3 bg-slate-50/80 p-3.5 rounded-2xl border border-slate-200">
           <h4 class="text-xs font-black text-slate-500 uppercase tracking-wider flex items-center">
-            <i class="fa-solid fa-user-pen mr-1.5 text-orange-600"></i> Siapa Yang Mau Ambil?
+            <i class="fa-solid fa-user-pen mr-1.5 text-[#2D6A3E]"></i> Siapa Yang Mau Ambil?
           </h4>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pemesan <span class="text-red-500">*</span></label>
-            <input type="text" id="custName" placeholder="Contoh: Rian / Dinda Mahasiswa UMC" class="w-full text-xs px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:outline-none font-bold">
+            <input type="text" id="custName" placeholder="Contoh: Rian / Dinda Mahasiswa UMC" class="w-full text-xs px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#2D6A3E] focus:outline-none font-bold">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp / HP <span class="text-red-500">*</span></label>
-            <input type="tel" id="custPhone" placeholder="Contoh: 088971947908" class="w-full text-xs px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:outline-none font-bold">
+            <input type="tel" id="custPhone" placeholder="Contoh: 088971947908" class="w-full text-xs px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#2D6A3E] focus:outline-none font-bold">
             <p class="text-[11px] text-slate-400 mt-1">Buat dipanggil Teh Awul &amp; Teh Egi saat pesanan kamu matang.</p>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan (Opsional)</label>
-            <input type="text" id="custNotes" placeholder="Contoh: Gorengnya agak garing ya teh" class="w-full text-xs px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:outline-none">
+            <input type="text" id="custNotes" placeholder="Contoh: Gorengnya agak garing ya teh" class="w-full text-xs px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#2D6A3E] focus:outline-none">
           </div>
         </div>
 
         <!-- Instruksi Pembayaran QRIS Statis Gerai -->
-        <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-orange-200 rounded-2xl p-4">
+        <div class="bg-gradient-to-br from-emerald-50 to-lime-50 border border-emerald-200 rounded-2xl p-4">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-black text-amber-900 uppercase tracking-wider flex items-center">
-              <i class="fa-solid fa-qrcode mr-1.5 text-orange-600"></i> Pembayaran QRIS Gerai
+            <span class="text-xs font-black text-[#1E5631] uppercase tracking-wider flex items-center">
+              <i class="fa-solid fa-qrcode mr-1.5 text-[#2D6A3E]"></i> Pembayaran QRIS Gerai
             </span>
-            <span class="text-xs font-extrabold text-orange-700 bg-orange-100 px-2 py-0.5 rounded-full">Self Pick-Up</span>
+            <span class="text-xs font-extrabold text-[#1E5631] bg-emerald-100 px-2 py-0.5 rounded-full">Self Pick-Up</span>
           </div>
 
-          <div class="bg-white p-3.5 rounded-2xl border border-orange-100 shadow-sm text-center mb-3">
+          <div class="bg-white p-3.5 rounded-2xl border border-emerald-100 shadow-sm text-center mb-3">
             <p class="text-xs text-slate-500 mb-0.5">Total Pas Yang Harus Dibayar:</p>
-            <p id="qrisTotalDisplay" class="text-2xl font-black text-orange-600 mb-2">Rp 0</p>
+            <p id="qrisTotalDisplay" class="text-2xl font-black text-[#2D6A3E] mb-2">Rp 0</p>
             <div class="max-w-[210px] mx-auto bg-white p-2 rounded-xl border border-slate-200 shadow-inner">
               <img src="/images/qris-cireng45.svg" alt="QRIS Cireng 45 Watubelah" class="w-full h-auto rounded">
             </div>
@@ -271,7 +271,7 @@
               <span>Unggah Bukti Transfer QRIS</span>
               <span class="text-[10px] text-slate-400 font-normal">Maks 2MB (Foto/Screenshot)</span>
             </label>
-            <input type="file" id="proofFile" accept="image/png, image/jpeg, image/jpg, image/webp" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-orange-100 file:text-orange-800 hover:file:bg-orange-200 cursor-pointer">
+            <input type="file" id="proofFile" accept="image/png, image/jpeg, image/jpg, image/webp" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-100 file:text-[#1E5631] hover:file:bg-emerald-200 cursor-pointer">
             <div id="proofPreviewContainer" class="mt-2 hidden">
               <img id="proofPreview" src="" alt="Pratinjau Bukti" class="h-24 w-auto rounded-xl border border-slate-200 shadow-sm object-cover">
             </div>
@@ -285,7 +285,7 @@
           <p class="text-[11px] text-slate-400 font-bold">Total Pembayaran</p>
           <p id="modalFooterTotal" class="text-lg font-black text-slate-900 leading-tight">Rp 0</p>
         </div>
-        <button id="submitOrderBtn" onclick="submitOrder()" class="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:to-amber-600 active:scale-95 text-white font-black text-xs px-6 py-3.5 rounded-2xl transition shadow-lg flex items-center disabled:opacity-50 disabled:cursor-not-allowed">
+        <button id="submitOrderBtn" onclick="submitOrder()" class="bg-gradient-to-r from-[#2D6A3E] via-[#3A8247] to-[#4E9F3D] hover:from-[#235732] hover:to-[#3D8B2E] active:scale-95 text-white font-black text-xs px-6 py-3.5 rounded-2xl transition shadow-lg flex items-center disabled:opacity-50 disabled:cursor-not-allowed">
           <i class="fa-solid fa-paper-plane mr-2"></i> Kirim Pesanan Sekarang
         </button>
       </div>

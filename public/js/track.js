@@ -138,7 +138,7 @@ function renderOrderDetails(order) {
   const itemsContainer = document.getElementById('dispOrderItems');
   if (order.items && order.items.length > 0) {
     itemsContainer.innerHTML = order.items.map(it => `
-      <div class="flex justify-between items-start text-xs bg-orange-50/60 p-2.5 rounded-xl border border-orange-100/80">
+      <div class="flex justify-between items-start text-xs bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-100/80">
         <div>
           <span class="font-extrabold text-slate-800">${it.quantity}x ${it.menu_name}</span>
           ${it.notes ? `<p class="text-[10px] text-slate-500 italic">Catatan: "${it.notes}"</p>` : ''}
@@ -224,8 +224,8 @@ function updateTimelineUI(status, cancelReason) {
       titleEl.className = 'step-title text-xs font-bold text-slate-900';
     } else if (idx === currentIndex) {
       stepEl.className = 'step-item flex items-start space-x-3 opacity-100';
-      iconEl.className = 'step-icon w-8 h-8 rounded-full flex items-center justify-center text-xs font-black bg-orange-600 text-white ring-4 ring-orange-200 shadow-md';
-      titleEl.className = 'step-title text-xs font-black text-orange-600';
+      iconEl.className = 'step-icon w-8 h-8 rounded-full flex items-center justify-center text-xs font-black bg-[#2D6A3E] text-white ring-4 ring-emerald-200 shadow-md';
+      titleEl.className = 'step-title text-xs font-black text-[#2D6A3E]';
     } else {
       stepEl.className = 'step-item flex items-start space-x-3 opacity-40';
       iconEl.className = 'step-icon w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-slate-100 text-slate-400';

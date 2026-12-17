@@ -41,9 +41,9 @@ async function loadMenus() {
   } catch (err) {
     console.error('Fetch menu error:', err);
     loadingEl.innerHTML = `
-      <div class="p-4 bg-orange-50 border border-orange-200 rounded-2xl text-center max-w-sm mx-auto">
-        <p class="text-xs text-orange-800 font-bold mb-2">Gagal terhubung ke database Cireng 45.</p>
-        <button onclick="loadMenus()" class="text-xs bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 py-2 rounded-xl shadow">Coba Lagi</button>
+      <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-center max-w-sm mx-auto">
+        <p class="text-xs text-[#1E5631] font-bold mb-2">Gagal terhubung ke database Cireng 45.</p>
+        <button onclick="loadMenus()" class="text-xs bg-[#2D6A3E] hover:bg-[#1E5631] text-white font-bold px-4 py-2 rounded-xl shadow">Coba Lagi</button>
       </div>`;
   }
 }
@@ -66,7 +66,7 @@ function renderMenus() {
   if (filtered.length === 0) {
     gridEl.innerHTML = `
       <div class="col-span-full py-12 text-center text-slate-400">
-        <div class="w-16 h-16 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center mx-auto mb-2 text-2xl">
+        <div class="w-16 h-16 bg-emerald-100 text-[#2D6A3E] rounded-full flex items-center justify-center mx-auto mb-2 text-2xl">
           <i class="fa-solid fa-utensils"></i>
         </div>
         <p class="text-xs font-bold text-slate-600">Tidak ada menu yang cocok.</p>
@@ -107,11 +107,11 @@ function renderMenus() {
         <div>
           <div class="flex space-x-3.5">
             <!-- Gambar Produk -->
-            <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 bg-gradient-to-br from-amber-100 to-orange-100 rounded-2xl overflow-hidden border border-orange-200/80 flex items-center justify-center p-1">
+            <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 bg-gradient-to-br from-emerald-50 to-lime-100 rounded-2xl overflow-hidden border border-emerald-200/80 flex items-center justify-center p-1">
               <img src="${menu.image_path || '/images/cireng-ayam-pedas.svg'}" alt="${menu.name}" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition duration-300">
               <!-- Badge Ketersediaan -->
               <span class="absolute top-1.5 left-1.5 text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm ${
-                isAvail ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'
+                isAvail ? 'bg-[#2D6A3E] text-white' : 'bg-red-600 text-white'
               }">
                 ${isAvail ? 'Tersedia' : 'Habis'}
               </span>
@@ -124,15 +124,15 @@ function renderMenus() {
               </div>
               <h3 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug line-clamp-2">${menu.name}</h3>
               <p class="text-[11px] text-slate-500 mt-1 line-clamp-2 leading-relaxed font-medium">${menu.description || ''}</p>
-              <p class="text-sm sm:text-base font-black text-orange-600 mt-2 tracking-tight">${formatRupiah(menu.price)}</p>
+              <p class="text-sm sm:text-base font-black text-[#2D6A3E] mt-2 tracking-tight">${formatRupiah(menu.price)}</p>
             </div>
           </div>
         </div>
 
         <!-- Tombol Tambah ke Keranjang -->
-        <div class="mt-3 pt-3 border-t border-orange-100/80 flex items-center justify-between">
-          <span class="text-[11px] font-bold text-amber-900/60 flex items-center">
-            <i class="fa-solid ${['Cireng Isi', 'Cireng Kuah'].includes(menu.category) ? 'fa-fire-burner' : 'fa-mug-hot'} mr-1 text-orange-500"></i>
+        <div class="mt-3 pt-3 border-t border-emerald-100/80 flex items-center justify-between">
+          <span class="text-[11px] font-bold text-[#1E5631]/70 flex items-center">
+            <i class="fa-solid ${['Cireng Isi', 'Cireng Kuah'].includes(menu.category) ? 'fa-fire-burner' : 'fa-mug-hot'} mr-1 text-[#4E9F3D]"></i>
             ${isAvail ? prepText : 'Stok habis hari ini'}
           </span>
 
@@ -141,17 +141,17 @@ function renderMenus() {
               Habis
             </button>
           ` : inCart > 0 ? `
-            <div class="flex items-center space-x-2 bg-orange-100/70 border border-orange-300 rounded-xl p-1 shadow-xs">
-              <button onclick="decrementItem(${menu.id})" class="w-7 h-7 bg-white text-orange-600 font-black rounded-lg shadow-xs flex items-center justify-center active:scale-95">
+            <div class="flex items-center space-x-2 bg-emerald-100/70 border border-emerald-300 rounded-xl p-1 shadow-xs">
+              <button onclick="decrementItem(${menu.id})" class="w-7 h-7 bg-white text-[#2D6A3E] font-black rounded-lg shadow-xs flex items-center justify-center active:scale-95">
                 <i class="fa-solid fa-minus text-xs"></i>
               </button>
-              <span class="text-xs font-black text-orange-800 w-5 text-center">${inCart}</span>
-              <button onclick="incrementItem(${menu.id})" class="w-7 h-7 bg-orange-600 text-white font-black rounded-lg shadow-xs flex items-center justify-center active:scale-95">
+              <span class="text-xs font-black text-[#1E5631] w-5 text-center">${inCart}</span>
+              <button onclick="incrementItem(${menu.id})" class="w-7 h-7 bg-[#2D6A3E] text-white font-black rounded-lg shadow-xs flex items-center justify-center active:scale-95">
                 <i class="fa-solid fa-plus text-xs"></i>
               </button>
             </div>
           ` : `
-            <button onclick="addToCart(${menu.id})" class="text-xs font-black px-4 py-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 active:scale-95 text-white rounded-xl shadow-md transition flex items-center">
+            <button onclick="addToCart(${menu.id})" class="text-xs font-black px-4 py-2 bg-gradient-to-r from-[#2D6A3E] to-[#4E9F3D] hover:from-[#1E5631] hover:to-[#3A8247] active:scale-95 text-white rounded-xl shadow-md transition flex items-center">
               <i class="fa-solid fa-plus mr-1.5"></i> Pesan
             </button>
           `}
@@ -181,9 +181,9 @@ function filterCategory(cat) {
     };
     const matchText = labelMap[cat] || cat;
     if (btn.innerText.includes(matchText)) {
-      btn.className = 'cat-pill active px-4 py-2 rounded-2xl text-xs font-black whitespace-nowrap transition shadow-sm bg-orange-600 text-white border border-orange-600';
+      btn.className = 'cat-pill active px-4 py-2 rounded-2xl text-xs font-black whitespace-nowrap transition shadow-sm bg-[#2D6A3E] text-white border border-[#2D6A3E]';
     } else {
-      btn.className = 'cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-orange-50 border border-orange-200';
+      btn.className = 'cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-emerald-50 border border-emerald-200';
     }
   });
   renderMenus();
@@ -262,23 +262,23 @@ function openCheckoutModal() {
   const totalPrice = items.reduce((acc, it) => acc + (it.menu.price * it.quantity), 0);
 
   listEl.innerHTML = items.map(it => `
-    <div class="p-2.5 bg-white rounded-xl border border-orange-100 space-y-2 shadow-xs">
+    <div class="p-2.5 bg-white rounded-xl border border-emerald-100 space-y-2 shadow-xs">
       <div class="flex items-center justify-between">
         <div class="flex-1 pr-2">
           <p class="text-xs font-bold text-slate-800">${it.menu.name}</p>
-          <p class="text-[11px] font-semibold text-orange-600">${formatRupiah(it.menu.price)} × ${it.quantity} = ${formatRupiah(it.menu.price * it.quantity)}</p>
+          <p class="text-[11px] font-semibold text-[#2D6A3E]">${formatRupiah(it.menu.price)} × ${it.quantity} = ${formatRupiah(it.menu.price * it.quantity)}</p>
         </div>
-        <div class="flex items-center space-x-1.5 bg-orange-50 border border-orange-200 rounded-lg p-1">
+        <div class="flex items-center space-x-1.5 bg-emerald-50 border border-emerald-200 rounded-lg p-1">
           <button onclick="decrementItem(${it.menu.id}); openCheckoutModal();" class="w-6 h-6 bg-white text-slate-600 rounded flex items-center justify-center shadow-xs">
             <i class="fa-solid fa-minus text-[10px]"></i>
           </button>
           <span class="text-xs font-bold text-slate-800 w-4 text-center">${it.quantity}</span>
-          <button onclick="incrementItem(${it.menu.id}); openCheckoutModal();" class="w-6 h-6 bg-orange-600 text-white rounded flex items-center justify-center shadow-xs">
+          <button onclick="incrementItem(${it.menu.id}); openCheckoutModal();" class="w-6 h-6 bg-[#2D6A3E] text-white rounded flex items-center justify-center shadow-xs">
             <i class="fa-solid fa-plus text-[10px]"></i>
           </button>
         </div>
       </div>
-      <input type="text" value="${it.notes || ''}" onchange="updateItemNotes(${it.menu.id}, this.value)" placeholder="Catatan (cth: bumbu dipisah / sedang)" class="w-full text-[11px] px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-500">
+      <input type="text" value="${it.notes || ''}" onchange="updateItemNotes(${it.menu.id}, this.value)" placeholder="Catatan (cth: bumbu dipisah / sedang)" class="w-full text-[11px] px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#2D6A3E]">
     </div>
   `).join('');
 

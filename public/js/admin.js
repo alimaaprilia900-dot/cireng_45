@@ -239,7 +239,7 @@ function renderAdminOrders() {
           <div class="flex items-center justify-between pt-1 pb-3">
             <div>
               <p class="text-[10px] text-slate-400 uppercase font-bold">Total Pembayaran</p>
-              <p class="text-base font-black text-orange-600 leading-tight">${formatRupiah(order.total_amount)}</p>
+              <p class="text-base font-black text-[#2D6A3E] leading-tight">${formatRupiah(order.total_amount)}</p>
             </div>
             <div>${proofButton}</div>
           </div>
@@ -261,7 +261,7 @@ function filterOrders(status) {
     btn.className = 'order-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
   });
   if (event && event.target) {
-    event.target.className = 'order-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white';
+    event.target.className = 'order-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#2D6A3E] text-white';
   }
   loadAdminOrders(true);
 }
@@ -376,7 +376,7 @@ function renderAdminMenus() {
             <img src="${menu.image_path || '/images/cireng-ayam-pedas.svg'}" alt="${menu.name}" class="w-full h-full object-cover">
           </div>
           <div class="flex-1 min-w-0">
-            <span class="text-[10px] font-bold text-orange-600 uppercase tracking-wider">${menu.category}</span>
+            <span class="text-[10px] font-bold text-[#2D6A3E] uppercase tracking-wider">${menu.category}</span>
             <h4 class="font-extrabold text-sm text-slate-800 leading-snug line-clamp-1">${menu.name}</h4>
             <p class="text-xs font-black text-slate-900 mt-1">${formatRupiah(menu.price)}</p>
             <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-2">${menu.description || ''}</p>
@@ -530,7 +530,7 @@ async function loadAdminRecap() {
               <span class="font-extrabold text-slate-800">${bs.menu_name}</span>
             </div>
             <div class="text-right">
-              <span class="font-bold text-orange-600">${bs.total_qty} porsi terjual</span>
+              <span class="font-bold text-[#2D6A3E]">${bs.total_qty} porsi terjual</span>
               <span class="text-[10px] text-slate-400 block">${formatRupiah(bs.total_sales)}</span>
             </div>
           </div>
@@ -568,10 +568,10 @@ function switchTab(tabName) {
     const btn = document.getElementById(`tab-${t}`);
     if (t === tabName) {
       sec.classList.remove('hidden');
-      btn.className = 'admin-tab active px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-orange-600 text-white shadow-sm flex items-center';
+      btn.className = 'admin-tab active px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-[#2D6A3E] text-white shadow-sm flex items-center';
     } else {
       sec.classList.add('hidden');
-      btn.className = 'admin-tab px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-orange-50 flex items-center';
+      btn.className = 'admin-tab px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-emerald-50 flex items-center';
     }
   });
 

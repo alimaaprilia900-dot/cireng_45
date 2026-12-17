@@ -14,9 +14,9 @@
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
     .bg-mesh {
-      background-color: #F8FAFC;
+      background-color: #F2FAF3;
       background-image: 
-        linear-gradient(rgba(248, 250, 252, 0.82), rgba(255, 248, 235, 0.85)),
+        linear-gradient(rgba(240, 250, 241, 0.78), rgba(226, 245, 229, 0.84)),
         url('/images/bg-gerai.jpg');
       background-size: cover;
       background-position: center;
@@ -49,18 +49,18 @@
 <body class="bg-mesh text-slate-800 min-h-screen">
 
   <!-- Header Dasbor Kasir -->
-  <header class="bg-gradient-to-r from-orange-600 via-amber-600 to-orange-500 text-white shadow-md sticky top-0 z-30">
+  <header class="bg-gradient-to-r from-[#1E5631] via-[#2D6A3E] to-[#4E9F3D] text-white shadow-md sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center font-black text-orange-600 text-lg border-2 border-amber-300 shadow">
+        <div class="w-10 h-10 bg-gradient-to-br from-yellow-300 to-lime-400 rounded-xl flex items-center justify-center font-black text-[#1E5631] text-lg border-2 border-white/60 shadow">
           45
         </div>
         <div>
           <div class="flex items-center space-x-2">
             <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-tight">DASBOR KASIR CIRENG 45</h1>
-            <span class="bg-orange-800/60 text-amber-200 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase">Gerai Watubelah</span>
+            <span class="bg-black/25 text-yellow-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase">Gerai Watubelah</span>
           </div>
-          <p id="adminUserGreeting" class="text-xs text-amber-100">Teh Awul &amp; Teh Egi • WA: 0889-7194-7908</p>
+          <p id="adminUserGreeting" class="text-xs text-lime-100">Teh Awul &amp; Teh Egi • WA: 0889-7194-7908</p>
         </div>
       </div>
 
@@ -80,19 +80,19 @@
   </header>
 
   <!-- Navigasi Tab Dasbor -->
-  <nav class="bg-white border-b border-slate-200 sticky top-[57px] z-20 shadow-xs">
+  <nav class="bg-white/80 backdrop-blur-md border-b border-emerald-100 sticky top-[57px] z-20 shadow-xs">
     <div class="max-w-6xl mx-auto px-4 flex space-x-2 overflow-x-auto py-2">
-      <button onclick="switchTab('orders')" id="tab-orders" class="admin-tab active px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-orange-600 text-white shadow-sm flex items-center">
+      <button onclick="switchTab('orders')" id="tab-orders" class="admin-tab active px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-[#2D6A3E] text-white shadow-sm flex items-center">
         <i class="fa-solid fa-list-check mr-2"></i> Antrean Pesanan
         <span id="badgePendingCount" class="ml-2 bg-red-500 text-white text-[10px] px-1.5 py-0.2 rounded-full hidden">0</span>
       </button>
-      <button onclick="switchTab('menus')" id="tab-menus" class="admin-tab px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-orange-50 flex items-center">
+      <button onclick="switchTab('menus')" id="tab-menus" class="admin-tab px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-emerald-50 flex items-center">
         <i class="fa-solid fa-utensils mr-2"></i> Kelola Menu &amp; Stok
       </button>
-      <button onclick="switchTab('recap')" id="tab-recap" class="admin-tab px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-orange-50 flex items-center">
+      <button onclick="switchTab('recap')" id="tab-recap" class="admin-tab px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-emerald-50 flex items-center">
         <i class="fa-solid fa-chart-line mr-2"></i> Rekapitulasi Harian
       </button>
-      <button onclick="switchTab('qrstand')" id="tab-qrstand" class="admin-tab px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-orange-50 flex items-center">
+      <button onclick="switchTab('qrstand')" id="tab-qrstand" class="admin-tab px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-emerald-50 flex items-center">
         <i class="fa-solid fa-qrcode mr-2"></i> Cetak QR Stand Gerai
       </button>
     </div>
@@ -107,7 +107,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
         <!-- Filter Status -->
         <div class="flex items-center space-x-2 overflow-x-auto pb-1 sm:pb-0" id="orderFilterButtons">
-          <button onclick="filterOrders('active')" class="order-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white">
+          <button onclick="filterOrders('active')" class="order-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#2D6A3E] text-white">
             Pesanan Aktif (<span id="count-active">0</span>)
           </button>
           <button onclick="filterOrders('pending')" class="order-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
@@ -152,8 +152,8 @@
       </div>
 
       <!-- Daftar Kartu Pesanan -->
-      <div id="ordersLoading" class="py-12 text-center text-slate-400">
-        <i class="fa-solid fa-circle-notch fa-spin text-3xl text-orange-500 mb-2"></i>
+      <div id="ordersLoading" class="py-12 text-center text-slate-500">
+        <i class="fa-solid fa-circle-notch fa-spin text-3xl text-[#2D6A3E] mb-2"></i>
         <p class="text-xs font-semibold">Memperbarui antrean pesanan...</p>
       </div>
 
@@ -169,7 +169,7 @@
           <h2 class="font-extrabold text-base text-slate-800">Katalog Menu &amp; Stok Gerai</h2>
           <p class="text-xs text-slate-500">16 Varian Cireng (Rp 2.000 &amp; Rp 3.000), Kuah Keju Creamy &amp; Menu Lengkap Teh Sejahtera.</p>
         </div>
-        <button onclick="openMenuModal()" class="bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow transition flex items-center">
+        <button onclick="openMenuModal()" class="bg-[#2D6A3E] hover:bg-[#1E5631] text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow transition flex items-center">
           <i class="fa-solid fa-plus mr-1.5"></i> Tambah Menu Baru
         </button>
       </div>
@@ -193,9 +193,9 @@
           <h3 id="recapSuccessCount" class="text-xl sm:text-2xl font-black text-slate-800 mt-1">0</h3>
           <p class="text-[10px] text-slate-400 mt-1">Transaksi Selesai</p>
         </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-emerald-100 shadow-sm">
           <p class="text-xs font-bold text-slate-400 uppercase">Sedang Berjalan</p>
-          <h3 id="recapActiveCount" class="text-xl sm:text-2xl font-black text-orange-600 mt-1">0</h3>
+          <h3 id="recapActiveCount" class="text-xl sm:text-2xl font-black text-[#2D6A3E] mt-1">0</h3>
           <p class="text-[10px] text-slate-400 mt-1">Dalam antrean/goreng</p>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
@@ -219,7 +219,7 @@
       <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
         <h3 class="font-extrabold text-sm text-slate-800 mb-3 flex items-center justify-between">
           <span><i class="fa-solid fa-clock-rotate-left mr-2 text-slate-500"></i> Transaksi Sukses Hari Ini</span>
-          <button onclick="loadAdminRecap()" class="text-xs text-orange-600 font-bold hover:underline">Perbarui Data</button>
+          <button onclick="loadAdminRecap()" class="text-xs text-[#2D6A3E] font-bold hover:underline">Perbarui Data</button>
         </h3>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs">
@@ -243,24 +243,24 @@
     <!-- ==================== TAB 4: CETAK STAND AKRILIK GERAI ==================== -->
     <section id="section-qrstand" class="hidden">
       <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm max-w-xl mx-auto text-center space-y-4" id="printArea">
-        <div class="border-4 border-orange-500 rounded-3xl p-6 bg-gradient-to-b from-amber-50 to-white">
-          <div class="w-16 h-16 bg-orange-600 text-white rounded-2xl mx-auto flex items-center justify-center font-black text-2xl shadow mb-2">
+        <div class="border-4 border-[#2D6A3E] rounded-3xl p-6 bg-gradient-to-b from-emerald-50 to-white">
+          <div class="w-16 h-16 bg-[#2D6A3E] text-yellow-300 rounded-2xl mx-auto flex items-center justify-center font-black text-2xl shadow mb-2">
             45
           </div>
-          <h2 class="text-2xl font-black text-orange-600 tracking-tight">CIRENG 45 WATUBELAH</h2>
+          <h2 class="text-2xl font-black text-[#1E5631] tracking-tight">CIRENG 45 WATUBELAH</h2>
           <p class="text-xs font-bold text-slate-600 uppercase tracking-widest mt-1">Pesan Digital &amp; Self Pick-Up</p>
-          <p class="text-xs text-slate-500 max-w-xs mx-auto mt-1">Hindari antre panjang! Pindai kode QR di bawah untuk melihat aneka varian cireng mulai Rp 2.000.</p>
+          <p class="text-xs text-slate-500 max-w-xs mx-auto mt-1">Hindari antre panjang! Pindai kode QR di bawah untuk melihat aneka varian cireng mulai Rp 2.000 &amp; Teh Sejahtera.</p>
 
           <!-- QR Code Menuju URL Gerai -->
           <div class="my-6 inline-block bg-white p-4 rounded-2xl border-2 border-slate-300 shadow-md">
             <img src="/images/qris-cireng45.svg" alt="Scan QR Cireng 45" class="w-56 h-auto mx-auto rounded-lg">
           </div>
 
-          <div class="space-y-1 text-xs font-semibold text-slate-700 bg-orange-50 p-3 rounded-xl border border-orange-200">
+          <div class="space-y-1 text-xs font-semibold text-slate-700 bg-emerald-50 p-3 rounded-xl border border-emerald-200">
             <p>1. Pindai QR Code di atas dengan kamera HP</p>
             <p>2. Pilih varian cireng (Mulai 2rb, Keju &amp; Jando 3rb, Cireng Kuah Keju)</p>
             <p>3. Pantau status penggorengan di HP Anda</p>
-            <p class="font-extrabold text-emerald-700 pt-1">
+            <p class="font-extrabold text-[#1E5631] pt-1">
               <i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp Gerai: 0889-7194-7908
             </p>
           </div>
@@ -395,7 +395,7 @@
           <button type="button" onclick="closeMenuModal()" class="flex-1 text-xs font-bold py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition">
             Batal
           </button>
-          <button type="submit" id="saveMenuBtn" class="flex-1 text-xs font-bold py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl shadow transition">
+          <button type="submit" id="saveMenuBtn" class="flex-1 text-xs font-bold py-2.5 bg-[#2D6A3E] hover:bg-[#1E5631] text-white rounded-xl shadow transition">
             Simpan Menu
           </button>
         </div>
