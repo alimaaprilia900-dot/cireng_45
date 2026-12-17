@@ -33,8 +33,18 @@ app.use(
   })
 );
 
-// File Statis (Frontend & Uploads)
-app.use(express.static(path.join(__dirname, 'public')));
+// File Statis (Frontend & Uploads) dengan anti-cache untuk HTML & JS agar selalu update
+app.use(
+  express.static(path.join(__dirname, 'public'), {
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('.html') || filePath.endsWith('.js')) {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+        res.setHeader('Pragma', 'no-cache');
+        res.setHeader('Expires', '0');
+      }
+    }
+  })
+);
 
 // Rute Navigasi Halaman Utama
 app.get('/', (req, res) => {
