@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="thaiGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="#FFF7ED" rx="16"/>
+  <ellipse cx="200" cy="245" rx="90" ry="24" fill="#FED7AA"/>
+  <path d="M 140 80 L 160 230 Q 200 240 240 230 L 260 80 Z" fill="#FFFFFF" opacity="0.75"/>
+  <path d="M 145 112 L 162 225 Q 200 234 238 225 L 255 112 Z" fill="url(#thaiGrad)"/>
+  <path d="M 144 95 Q 200 105 256 95 L 255 118 Q 200 128 145 118 Z" fill="#FEF3C7"/>
+  <!-- Oreo/Choco Crumbs -->
+  <circle cx="175" cy="105" r="4" fill="#451A03"/>
+  <circle cx="195" cy="108" r="3" fill="#451A03"/>
+  <circle cx="215" cy="104" r="4" fill="#451A03"/>
+  <line x1="220" y1="45" x2="192" y2="230" stroke="#16A34A" stroke-width="8" stroke-linecap="round"/>
+  <rect x="235" y="20" width="145" height="32" rx="16" fill="#EA580C"/>
+  <text x="307" y="41" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">🧋 THAI TEA</text>
+  <text x="200" y="280" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#7C2D12" text-anchor="middle">Teh Sejahtera • Thai Tea Series</text>
+</svg>

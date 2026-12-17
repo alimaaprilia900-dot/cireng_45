@@ -110,16 +110,16 @@
           Gak perlu lagi panas-panasan desek-desekan di depan gerai. Pesan varian favoritmu dari HP, kami gorengkan langsung anget-anget. Pas kamu dateng, cireng udah siap diambil!
         </p>
 
-        <!-- Informasi Harga & WhatsApp -->
+        <!-- Informasi Harga & Free Topping -->
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <div class="bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-xl font-bold flex items-center">
-            <span class="text-yellow-300 mr-1.5 font-black">💰</span> Start Rp 2.000 <span class="mx-1.5 text-amber-300">•</span> Keju &amp; Jando Rp 3.000
+            <span class="text-yellow-300 mr-1.5 font-black">🥟</span> 16 Varian Cireng (2rb &amp; 3rb)
           </div>
           <div class="bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-xl font-bold flex items-center">
-            <span class="text-yellow-300 mr-1.5 font-black">🧀</span> Cireng Kuah Keju Rp 10.000
+            <span class="text-yellow-300 mr-1.5 font-black">🧀</span> Kuah Keju Creamy (Free Chili Oil &amp; Seblak)
           </div>
           <div class="bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-xl font-bold flex items-center">
-            <span class="text-yellow-300 mr-1.5 font-black">🥤</span> Es Teh Sejahtera Rp 2.500
+            <span class="text-yellow-300 mr-1.5 font-black">🥤</span> Teh Sejahtera Start Rp 2.500
           </div>
         </div>
       </div>
@@ -130,20 +130,33 @@
     </div>
   </section>
 
-  <!-- Kategori Menu (Tabs Cantik) -->
-  <section class="max-w-4xl mx-auto px-4 pt-4 sticky top-[60px] z-20 bg-[#FFFDF7]/90 backdrop-blur-md pb-2">
+  <!-- Pencarian & Kategori Menu -->
+  <section class="max-w-4xl mx-auto px-4 pt-4 sticky top-[60px] z-20 bg-[#FFFDF7]/90 backdrop-blur-md pb-2 space-y-2">
+    <div class="relative">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+      <input type="text" id="menuSearchInput" oninput="handleSearchMenu(this.value)" placeholder="Cari varian cireng atau minuman Teh Sejahtera (cth: jando, beef, thai tea, jasmine)..." class="w-full pl-9 pr-4 py-2.5 text-xs bg-white/95 border border-orange-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-orange-500 font-semibold shadow-xs">
+    </div>
     <div class="flex space-x-2 overflow-x-auto hide-scrollbar py-1" id="categoryTabs">
       <button onclick="filterCategory('Semua')" class="cat-pill active px-4 py-2 rounded-2xl text-xs font-black whitespace-nowrap transition shadow-sm bg-orange-600 text-white border border-orange-600">
-        ✨ Semua Jajanan
+        ✨ Semua Menu
       </button>
       <button onclick="filterCategory('Cireng Isi')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-orange-50 border border-orange-200">
-        🥟 Cireng Isi (Start 2rb)
+        🥟 Cireng Prasmanan (2rb-3rb)
       </button>
       <button onclick="filterCategory('Cireng Kuah')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-orange-50 border border-orange-200">
         🧀 Cireng Kuah Keju
       </button>
-      <button onclick="filterCategory('Minuman Segar')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-orange-50 border border-orange-200">
-        🥤 Minuman (Es Teh 2,5rb)
+      <button onclick="filterCategory('Tea Series')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-orange-50 border border-orange-200">
+        🍃 Tea Series (Start 2,5rb)
+      </button>
+      <button onclick="filterCategory('Milky Series')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-orange-50 border border-orange-200">
+        🥛 Milky Series
+      </button>
+      <button onclick="filterCategory('Thai Tea Series')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-orange-50 border border-orange-200">
+        🧋 Thai Tea Series
+      </button>
+      <button onclick="filterCategory('Special Series')" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-orange-50 border border-orange-200">
+        ☕ Special Series
       </button>
     </div>
   </section>

@@ -19,26 +19,20 @@ Aplikasi ini mengatasi kendala *balking* dan *reneging* melalui:
 
 ---
 
-## 📋 Daftar Menu Resmi Cireng 45
+## 📋 Daftar Menu Resmi Cireng 45 &amp; Teh Sejahtera
 
-### 🥟 Varian Cireng Isi (Start Rp 2.000)
-- **Cireng Isi Ayam Suwir Pedas Mercon:** Rp 2.000
-- **Cireng Isi Ayam Original Gurih:** Rp 2.000
-- **Cireng Isi Bakso Pedas Rempah:** Rp 2.000
-- **Cireng Isi Sosis Pedas Manis:** Rp 2.000
-- **Cireng Isi Kornet Pedas Gurih:** Rp 2.000
-- **Cireng Isi Ati Ampela Pedas Mercon:** Rp 2.000
-- **Cireng Isi Usus Mercon Pedas:** Rp 2.000
-- **Cireng Isi Abon Sapi Gurih:** Rp 2.000
-- **Cireng Isi Keju Lumer Mozarella:** Rp 3.000 *(Spesial)*
-- **Cireng Isi Jando Sapi Pedas:** Rp 3.000 *(Spesial Tetelan Sapi)*
+### 🥟 Cireng Prasmanan (16 Varian)
+- **Rp 2.000:** Ayam Original, Ayam Cabe Merah, Ayam Cabe Hijau, Ayam Bumbu Seblak, Bakso Pedas, Bakso Cabe Garam, Kornet Pedas, Kornet Cabe Garam, Kulit Pedas, Ati Pedas, Usus Pedas, Seblak Kerupuk
+- **Rp 3.000:** Keju Lumer, Jando Pedas, Beef Teriyaki, Beef Pedas
 
 ### 🧀 Cireng Kuah
-- **Cireng Kuah Keju Spesial:** Rp 10.000 *(Kuah keju creamy gurih pedas)*
+- **Cireng Kuah Keju Creamy:** Rp 10.000 *(Free Topping: Bumbu Tabur, Chili Oil, Bumbu Seblak)*
 
-### 🥤 Minuman Segar
-- **Es Teh Sejahtera:** Rp 2.500
-- **Es Jeruk Peras Asli:** Rp 5.000
+### 🥤 Teh Sejahtera
+- **Tea Series:** Jasmine Tea (Rp 2.500), Lemon Tea, Grape Tea, Strawberry Tea, Mango Tea, Apple Tea, Lychee Tea, Blueberry Tea, Kiwi Tea, Teh Hijau (Rp 5.000), Rosella Tea, Bunga Telang Tea (Rp 7.000)
+- **Special Series:** Magic Water (Rp 8.000), Milo Cheese, Kopi Susu Gula Aren, Kopi Susu Spesial (Rp 12.000)
+- **Milky Series:** Teh Tarik, Tjampolay Susu (Rp 8.000), Cotton Cheese, Vanilla Cheese, Choco Cheese, Taro Cheese, Red Velvet Cheese, Banana Cheese, Salted Caramel (Rp 10.000)
+- **Thai Tea Series:** Thai Tea Cheese, Thai Tea Oreo, Thai Tea Choco, Thai Tea Vanilla, Thai Greentea Cheese, Thai Greentea Chocolate, Thai Greentea Oreo, Thai Greentea Vanilla (Rp 10.000)
 
 ---
 

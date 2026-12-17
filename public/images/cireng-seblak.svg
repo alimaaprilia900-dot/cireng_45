@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <rect width="400" height="300" fill="#FFFBEB" rx="16"/>
+  <ellipse cx="200" cy="215" rx="150" ry="55" fill="#15803D" opacity="0.8"/>
+  <path d="M 120 175 Q 90 115 160 105 Q 235 95 255 150 Q 265 200 195 210 Q 130 220 120 175 Z" fill="#F59E0B" stroke="#B45309" stroke-width="4"/>
+  <!-- Kerupuk Seblak & Bumbu Kencur Merah -->
+  <circle cx="170" cy="145" r="16" fill="#EF4444" opacity="0.9"/>
+  <circle cx="198" cy="150" r="18" fill="#F97316" opacity="0.9"/>
+  <circle cx="182" cy="162" r="14" fill="#DC2626" opacity="0.9"/>
+  <circle cx="165" cy="140" r="4" fill="#FEF08A"/>
+  <circle cx="205" cy="148" r="4" fill="#FEF08A"/>
+  <rect x="235" y="20" width="145" height="32" rx="16" fill="#DC2626"/>
+  <text x="307" y="41" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">🌶️ SEBLAK KENCUR</text>
+  <text x="200" y="275" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#78350F" text-anchor="middle">Cireng Bumbu Seblak</text>
+</svg>

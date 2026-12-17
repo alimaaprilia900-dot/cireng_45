@@ -1,6 +1,7 @@
 // State Aplikasi Cireng 45
 let allMenus = [];
 let currentCategory = 'Semua';
+let searchKeyword = '';
 let cart = {}; // { [menuId]: { menu, quantity, notes } }
 
 const formatRupiah = (number) => {
@@ -55,9 +56,12 @@ function renderMenus() {
   loadingEl.classList.add('hidden');
   gridEl.classList.remove('hidden');
 
-  const filtered = currentCategory === 'Semua' 
-    ? allMenus 
-    : allMenus.filter(m => m.category === currentCategory);
+  const filtered = allMenus.filter(m => {
+    const matchCat = currentCategory === 'Semua' || m.category === currentCategory;
+    const kw = searchKeyword.toLowerCase();
+    const matchSearch = !kw || m.name.toLowerCase().includes(kw) || (m.description || '').toLowerCase().includes(kw) || m.category.toLowerCase().includes(kw);
+    return matchCat && matchSearch;
+  });
 
   if (filtered.length === 0) {
     gridEl.innerHTML = `
@@ -65,7 +69,7 @@ function renderMenus() {
         <div class="w-16 h-16 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center mx-auto mb-2 text-2xl">
           <i class="fa-solid fa-utensils"></i>
         </div>
-        <p class="text-xs font-bold text-slate-600">Belum ada menu di kategori ini.</p>
+        <p class="text-xs font-bold text-slate-600">Tidak ada menu yang cocok.</p>
       </div>`;
     return;
   }
@@ -76,17 +80,27 @@ function renderMenus() {
 
     // Custom Tag Badge
     let customTag = '';
-    if (menu.name.includes('Ayam Suwir Pedas')) {
+    if (menu.name.includes('Ayam Cabe Merah')) {
       customTag = '<span class="bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">🔥 Favorit Juara</span>';
     } else if (menu.name.includes('Keju Lumer')) {
-      customTag = '<span class="bg-amber-500 text-amber-950 text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">🧀 Mozarella Lumer</span>';
-    } else if (menu.name.includes('Jando Sapi')) {
+      customTag = '<span class="bg-amber-500 text-amber-950 text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">🧀 Keju Lumer</span>';
+    } else if (menu.name.includes('Jando Pedas')) {
       customTag = '<span class="bg-amber-800 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">🥩 Jando Gurih</span>';
+    } else if (menu.name.includes('Beef')) {
+      customTag = '<span class="bg-rose-800 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">🥩 Beef Spesial</span>';
     } else if (menu.name.includes('Kuah Keju')) {
-      customTag = '<span class="bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">✨ Menu Spesial</span>';
-    } else if (menu.name.includes('Es Teh Sejahtera')) {
+      customTag = '<span class="bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">✨ Free Topping</span>';
+    } else if (menu.name.includes('Jasmine Tea')) {
       customTag = '<span class="bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">🧊 Cuma 2,5 Ribu</span>';
+    } else if (menu.name.includes('Tjampolay')) {
+      customTag = '<span class="bg-pink-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">🍧 Khas Cirebon</span>';
+    } else if (menu.category === 'Thai Tea Series' || menu.category === 'Milky Series' || menu.category === 'Special Series') {
+      customTag = `<span class="bg-teal-700 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">${menu.category}</span>`;
     }
+
+    const prepText = ['Cireng Isi', 'Cireng Kuah'].includes(menu.category)
+      ? 'Goreng dadakan • Free bumbu tabur/chili oil'
+      : 'Teh Sejahtera • Segar dingin';
 
     return `
       <div class="card-glass rounded-3xl p-4 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group ${!isAvail ? 'opacity-65 bg-slate-100/80' : ''}">
@@ -94,7 +108,7 @@ function renderMenus() {
           <div class="flex space-x-3.5">
             <!-- Gambar Produk -->
             <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 bg-gradient-to-br from-amber-100 to-orange-100 rounded-2xl overflow-hidden border border-orange-200/80 flex items-center justify-center p-1">
-              <img src="${menu.image_path || '/images/cireng-rujak.svg'}" alt="${menu.name}" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition duration-300">
+              <img src="${menu.image_path || '/images/cireng-ayam-pedas.svg'}" alt="${menu.name}" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition duration-300">
               <!-- Badge Ketersediaan -->
               <span class="absolute top-1.5 left-1.5 text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm ${
                 isAvail ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'
@@ -118,8 +132,8 @@ function renderMenus() {
         <!-- Tombol Tambah ke Keranjang -->
         <div class="mt-3 pt-3 border-t border-orange-100/80 flex items-center justify-between">
           <span class="text-[11px] font-bold text-amber-900/60 flex items-center">
-            <i class="fa-solid fa-fire-burner mr-1 text-orange-500"></i>
-            ${isAvail ? 'Goreng dadakan' : 'Stok habis hari ini'}
+            <i class="fa-solid ${['Cireng Isi', 'Cireng Kuah'].includes(menu.category) ? 'fa-fire-burner' : 'fa-mug-hot'} mr-1 text-orange-500"></i>
+            ${isAvail ? prepText : 'Stok habis hari ini'}
           </span>
 
           ${!isAvail ? `
@@ -147,11 +161,26 @@ function renderMenus() {
   }).join('');
 }
 
-// 4. Filter Kategori
+// 4. Filter Kategori & Pencarian
+function handleSearchMenu(val) {
+  searchKeyword = val || '';
+  renderMenus();
+}
+
 function filterCategory(cat) {
   currentCategory = cat;
   document.querySelectorAll('#categoryTabs .cat-pill').forEach(btn => {
-    if (btn.innerText.includes(cat) || (cat === 'Semua' && btn.innerText.includes('Semua'))) {
+    const labelMap = {
+      'Semua': 'Semua Menu',
+      'Cireng Isi': 'Cireng Prasmanan',
+      'Cireng Kuah': 'Cireng Kuah',
+      'Tea Series': 'Tea Series',
+      'Milky Series': 'Milky Series',
+      'Thai Tea Series': 'Thai Tea Series',
+      'Special Series': 'Special Series'
+    };
+    const matchText = labelMap[cat] || cat;
+    if (btn.innerText.includes(matchText)) {
       btn.className = 'cat-pill active px-4 py-2 rounded-2xl text-xs font-black whitespace-nowrap transition shadow-sm bg-orange-600 text-white border border-orange-600';
     } else {
       btn.className = 'cat-pill px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition shadow-xs bg-white text-slate-700 hover:bg-orange-50 border border-orange-200';

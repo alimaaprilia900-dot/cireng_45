@@ -373,7 +373,7 @@ function renderAdminMenus() {
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col justify-between">
         <div class="flex space-x-3">
           <div class="w-20 h-20 bg-amber-50 rounded-xl overflow-hidden flex-shrink-0 border border-slate-200">
-            <img src="${menu.image_path || '/images/cireng-rujak.svg'}" alt="${menu.name}" class="w-full h-full object-cover">
+            <img src="${menu.image_path || '/images/cireng-ayam-pedas.svg'}" alt="${menu.name}" class="w-full h-full object-cover">
           </div>
           <div class="flex-1 min-w-0">
             <span class="text-[10px] font-bold text-orange-600 uppercase tracking-wider">${menu.category}</span>

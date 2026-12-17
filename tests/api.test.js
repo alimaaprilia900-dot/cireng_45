@@ -107,27 +107,42 @@ const runAllTests = async () => {
 
   try {
     // 1. Pengujian Menu Publik (FR-01)
-    console.log('[TEST GROUP 1] Katalog Menu & Harga Resmi Cireng 45');
+    console.log('[TEST GROUP 1] Katalog Menu & Harga Resmi Cireng 45 + Teh Sejahtera');
     const menuRes = await request('GET', '/api/menus');
     assert(menuRes.status === 200, 'Endpoint GET /api/menus mengembalikan status 200');
     assert(Array.isArray(menuRes.body.data), 'Data menu berupa array');
-    assert(menuRes.body.data.length >= 13, `Minimal ada 13 varian menu (Terdapat: ${menuRes.body.data.length})`);
+    assert(menuRes.body.data.length >= 50, `Minimal ada 50 varian menu Cireng 45 & Teh Sejahtera (Terdapat: ${menuRes.body.data.length})`);
 
-    // Validasi harga spesifik sesuai instruksi user
-    const esTeh = menuRes.body.data.find(m => m.name.includes('Es Teh Sejahtera'));
-    assert(esTeh && esTeh.price === 2500, 'Es Teh Sejahtera harganya tepat Rp 2.500');
+    // Validasi harga spesifik sesuai foto menu gerai
+    const esTeh = menuRes.body.data.find(m => m.name.includes('Jasmine Tea'));
+    assert(esTeh && esTeh.price === 2500, 'Jasmine Tea (Es Teh Sejahtera) harganya tepat Rp 2.500');
 
     const keju = menuRes.body.data.find(m => m.name.includes('Keju Lumer'));
-    assert(keju && keju.price === 3000, 'Cireng Isi Keju Lumer Mozarella harganya tepat Rp 3.000');
+    assert(keju && keju.price === 3000, 'Cireng Keju Lumer harganya tepat Rp 3.000');
 
-    const jando = menuRes.body.data.find(m => m.name.includes('Jando Sapi'));
-    assert(jando && jando.price === 3000, 'Cireng Isi Jando Sapi Pedas harganya tepat Rp 3.000');
+    const jando = menuRes.body.data.find(m => m.name.includes('Jando Pedas'));
+    assert(jando && jando.price === 3000, 'Cireng Jando Pedas harganya tepat Rp 3.000');
 
-    const ayamPedas = menuRes.body.data.find(m => m.name.includes('Ayam Suwir Pedas'));
-    assert(ayamPedas && ayamPedas.price === 2000, 'Cireng Isi Ayam Suwir Pedas start Rp 2.000');
+    const beefTeriyaki = menuRes.body.data.find(m => m.name === 'Cireng Beef Teriyaki');
+    assert(beefTeriyaki && beefTeriyaki.price === 3000, 'Cireng Beef Teriyaki harganya tepat Rp 3.000');
+
+    const beefPedas = menuRes.body.data.find(m => m.name === 'Cireng Beef Pedas');
+    assert(beefPedas && beefPedas.price === 3000, 'Cireng Beef Pedas harganya tepat Rp 3.000');
+
+    const ayamPedas = menuRes.body.data.find(m => m.name === 'Cireng Ayam Cabe Merah');
+    assert(ayamPedas && ayamPedas.price === 2000, 'Cireng Ayam Cabe Merah harganya Rp 2.000');
 
     const kuahKeju = menuRes.body.data.find(m => m.name.includes('Kuah Keju'));
-    assert(kuahKeju && kuahKeju.category === 'Cireng Kuah', 'Tersedia varian Cireng Kuah Keju');
+    assert(kuahKeju && kuahKeju.category === 'Cireng Kuah', 'Tersedia varian Cireng Kuah Keju Creamy');
+
+    const tjampolay = menuRes.body.data.find(m => m.name === 'Tjampolay Susu');
+    assert(tjampolay && tjampolay.price === 8000 && tjampolay.category === 'Milky Series', 'Tersedia Tjampolay Susu Rp 8.000 (Milky Series)');
+
+    const thaiTea = menuRes.body.data.find(m => m.name === 'Thai Tea Cheese');
+    assert(thaiTea && thaiTea.price === 10000 && thaiTea.category === 'Thai Tea Series', 'Tersedia Thai Tea Cheese Rp 10.000 (Thai Tea Series)');
+
+    const kopiAren = menuRes.body.data.find(m => m.name === 'Kopi Susu Gula Aren');
+    assert(kopiAren && kopiAren.price === 12000 && kopiAren.category === 'Special Series', 'Tersedia Kopi Susu Gula Aren Rp 12.000 (Special Series)');
 
     // Pastikan tidak ada Cireng Rujak dan Cireng Crispy
     const rujak = menuRes.body.data.find(m => m.name.toLowerCase().includes('rujak'));

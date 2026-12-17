@@ -42,7 +42,7 @@ router.post('/', requireAdmin, uploadMenu.single('image'), async (req, res) => {
       return res.status(400).json({ success: false, message: 'Harga harus berupa angka positif.' });
     }
 
-    const imagePath = req.file ? `/uploads/menus/${req.file.filename}` : '/images/cireng-rujak.svg';
+    const imagePath = req.file ? `/uploads/menus/${req.file.filename}` : '/images/cireng-ayam-pedas.svg';
     const availableVal = is_available !== undefined ? (is_available === '1' || is_available === 1 || is_available === true ? 1 : 0) : 1;
 
     const result = await dbRun(

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="kopiGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D6D3D1" />
+      <stop offset="40%" stop-color="#78350F" />
+      <stop offset="100%" stop-color="#451A03" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="#F5F5F4" rx="16"/>
+  <ellipse cx="200" cy="245" rx="90" ry="24" fill="#D6D3D1"/>
+  <path d="M 140 80 L 160 230 Q 200 240 240 230 L 260 80 Z" fill="#FFFFFF" opacity="0.75"/>
+  <path d="M 145 105 L 162 225 Q 200 234 238 225 L 255 105 Z" fill="url(#kopiGrad)"/>
+  <rect x="175" y="115" width="24" height="24" rx="5" fill="#FFFFFF" opacity="0.6" transform="rotate(12 187 127)"/>
+  <rect x="202" y="128" width="24" height="24" rx="5" fill="#FFFFFF" opacity="0.6" transform="rotate(-12 214 140)"/>
+  <line x1="220" y1="45" x2="192" y2="230" stroke="#16A34A" stroke-width="8" stroke-linecap="round"/>
+  <rect x="235" y="20" width="145" height="32" rx="16" fill="#0F766E"/>
+  <text x="307" y="41" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">✨ SPECIAL SERIES</text>
+  <text x="200" y="280" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#44403C" text-anchor="middle">Teh Sejahtera • Special Series</text>
+</svg>
