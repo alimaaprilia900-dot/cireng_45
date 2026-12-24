@@ -13,6 +13,9 @@ const adminRoutes = require('./src/routes/adminRoutes');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Dukungan reverse proxy (Railway, Render, VPS Nginx)
+app.set('trust proxy', 1);
+
 // Middleware dasar
 app.use(cors());
 app.use(express.json());

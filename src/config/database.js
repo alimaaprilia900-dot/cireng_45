@@ -1,17 +1,37 @@
 const mysql = require('mysql2/promise');
 require('dotenv').config();
 
-const pool = mysql.createPool({
-  host: process.env.DB_HOST || '127.0.0.1',
-  port: parseInt(process.env.DB_PORT, 10) || 3306,
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD !== undefined ? process.env.DB_PASSWORD : '',
-  database: process.env.DB_NAME || 'cireng45',
-  waitForConnections: true,
-  connectionLimit: 15,
-  queueLimit: 0,
-  multipleStatements: true
-});
+const connectionUrl = process.env.MYSQL_URL || process.env.DATABASE_URL;
+
+const poolConfig = connectionUrl
+  ? {
+      uri: connectionUrl,
+      waitForConnections: true,
+      connectionLimit: 15,
+      queueLimit: 0,
+      multipleStatements: true
+    }
+  : {
+      host: process.env.DB_HOST || process.env.MYSQLHOST || '127.0.0.1',
+      port: parseInt(process.env.DB_PORT || process.env.MYSQLPORT, 10) || 3306,
+      user: process.env.DB_USER || process.env.MYSQLUSER || 'root',
+      password:
+        process.env.DB_PASSWORD !== undefined
+          ? process.env.DB_PASSWORD
+          : process.env.MYSQLPASSWORD !== undefined
+          ? process.env.MYSQLPASSWORD
+          : '',
+      database: process.env.DB_NAME || process.env.MYSQLDATABASE || 'cireng45',
+      waitForConnections: true,
+      connectionLimit: 15,
+      queueLimit: 0,
+      multipleStatements: true,
+      ...(process.env.DB_SSL === 'true' ? { ssl: { rejectUnauthorized: false } } : {})
+    };
+
+const pool = connectionUrl
+  ? mysql.createPool(connectionUrl + (connectionUrl.includes('?') ? '&' : '?') + 'multipleStatements=true')
+  : mysql.createPool(poolConfig);
 
 // Promisified database helpers untuk query aman dengan prepared statements
 const dbRun = async (sql, params = []) => {
