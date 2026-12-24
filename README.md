@@ -74,3 +74,5 @@ npm test
 - **Scrum Master & Backend/DB:** Dzati Baijah (`230511105`)
 - **Frontend Developer:** Mufida Rahma (`230511152`)
 - **QA & Documentation:** Sabrina Artanti (`230511165`)
+
+Prototype Figma: https://www.figma.com/design/HcSVbvUFZPaB5mLzLXAbu5/Untitled?node-id=0-1&t=tw8xnM9PDXPSa6PG-1  
